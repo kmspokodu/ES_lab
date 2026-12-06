@@ -1,0 +1,33 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.so
+*.pyd
+.pytest_cache/
+
+# Notebook checkpoints and local caches
+.ipynb_checkpoints/
+.DS_Store
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Original archive; unpacked sources are tracked in lab/
+/lab-ea-2026.zip
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+/lab/report/*.log
