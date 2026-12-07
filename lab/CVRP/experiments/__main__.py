@@ -47,7 +47,7 @@ def main(argv=None) -> int:
         else:
             print(json.dumps(summarize(args.output), indent=2))
         return 0
-    except (ValueError, KeyError, TypeError, OSError, ImportError) as error:
+    except (ValueError, KeyError, TypeError, OSError, ImportError, NotImplementedError) as error:
         parser.exit(2, f"error: {error}\n")
     except KeyboardInterrupt:
         print("\nStopped. Completed runs are saved; repeat the same command to resume.")

@@ -11,7 +11,9 @@ from .cvrp_solver import CVRPSolver
 from .evaluation import evaluate_optimizer
 from .greedy import GreedyNearestNeighbor
 from .metrics import BestSoFarCost
+from .non_elitist import NonElitistEA
 from .problem import available_instances, load_instance
+from .simulated_annealing import SimulatedAnnealing
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,7 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--solver",
-        choices=("baseline", "greedy", "greedy-ea", "student"),
+        choices=("baseline", "greedy", "greedy-ea", "student", "non-elitist", "annealing"),
         default="baseline",
     )
     parser.add_argument("--seed", type=int, default=42)
@@ -44,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
             "greedy": GreedyNearestNeighbor,
             "greedy-ea": GreedyInitializedEA,
             "student": CVRPSolver,
+            "non-elitist": NonElitistEA,
+            "annealing": SimulatedAnnealing,
         }[args.solver]
         optimizer = solver_class(
             instance, budget=args.budget, seed=args.seed, backend=args.backend

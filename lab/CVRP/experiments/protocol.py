@@ -11,9 +11,16 @@ from importlib import resources
 from pathlib import Path
 
 from ..baseline import GreedyInitializedEA, OnePlusOneEA
+from ..non_elitist import NonElitistEA
+from ..simulated_annealing import SimulatedAnnealing
 
 SCHEMA_VERSION = 1
-SOLVERS = {"baseline": OnePlusOneEA, "greedy-ea": GreedyInitializedEA}
+SOLVERS = {
+    "baseline": OnePlusOneEA,
+    "greedy-ea": GreedyInitializedEA,
+    "non-elitist": NonElitistEA,
+    "annealing": SimulatedAnnealing,
+}
 BANDS = ((100, 299), (300, 499), (500, 699), (700, 899), (900, 1000))
 DEBUG_INSTANCES = ["X-n101-k25"]
 
