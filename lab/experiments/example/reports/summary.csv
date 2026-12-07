@@ -1,0 +1,3 @@
+instance,algorithm,completed,planned,mean_Q_B,median_Q_B,sd_Q_B,min_Q_B,max_Q_B,mean_seconds
+X-n256-k16,baseline,2,2,82118.0,82118.0,816.0012254892758,81541.0,82695.0,0.01237297902116552
+X-n256-k16,greedy-ea,2,2,22100.5,22100.5,45.96194077712559,22068.0,22133.0,0.012412187526933849

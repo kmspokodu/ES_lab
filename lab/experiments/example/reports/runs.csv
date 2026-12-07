@@ -1,0 +1,5 @@
+algorithm,solver,instance,n,seed,budget,backend,profile,Q_B,parameters,evaluations,elapsed_seconds,git_revision
+baseline,baseline,X-n256-k16,255,100,510,cpp,smoke,82695.0,{},510,0.013111000065691769,5bbb98a6e6fc19cadbf8d5df0a0f23c56cbfdd0a
+baseline,baseline,X-n256-k16,255,101,510,cpp,smoke,81541.0,{},510,0.01163495797663927,5bbb98a6e6fc19cadbf8d5df0a0f23c56cbfdd0a
+greedy-ea,greedy-ea,X-n256-k16,255,200,510,cpp,smoke,22068.0,{},510,0.012373084085993469,5bbb98a6e6fc19cadbf8d5df0a0f23c56cbfdd0a
+greedy-ea,greedy-ea,X-n256-k16,255,201,510,cpp,smoke,22133.0,{},510,0.012451290967874229,5bbb98a6e6fc19cadbf8d5df0a0f23c56cbfdd0a
