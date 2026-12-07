@@ -31,3 +31,6 @@ dist/
 *.synctex.gz
 *.toc
 /lab/report/*.log
+
+# Local experiment batches; curated examples are kept under lab/experiments/
+/lab/results/

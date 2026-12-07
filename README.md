@@ -30,3 +30,14 @@ python -m CVRP --solver greedy-ea --instance X-n101-k25 --seed 2026
 
 При отсутствии C++-расширения добавьте к этим командам `--backend python`.
 Виртуальное окружение и скомпилированные файлы создаются локально и не входят в Git.
+
+## Эксперименты
+
+Выборка, конфигурация и команды описаны в
+[`lab/experiments/README.md`](lab/experiments/README.md).
+После активации окружения из папки `lab/`:
+
+```bash
+python -m CVRP.experiments run --profile smoke --output results/smoke-cpp
+python -m CVRP.experiments summarize --output results/smoke-cpp
+```

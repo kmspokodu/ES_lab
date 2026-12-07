@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "selection": "selection.json",
+  "backend": "cpp",
+  "algorithms": [
+    {
+      "id": "baseline",
+      "solver": "baseline",
+      "parameters": {},
+      "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119]
+    },
+    {
+      "id": "greedy-ea",
+      "solver": "greedy-ea",
+      "parameters": {},
+      "seeds": [200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219]
+    }
+  ],
+  "profiles": {
+    "smoke": {"split": "train", "instance_limit": 1, "repeats": 2, "budget_per_customer": 2},
+    "train": {"split": "train", "repeats": 20, "budget_per_customer": 100},
+    "test": {"split": "test", "repeats": 20, "budget_per_customer": 100}
+  }
+}
