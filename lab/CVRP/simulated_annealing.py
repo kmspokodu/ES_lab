@@ -1,8 +1,9 @@
-"""Каркас симуляции отжига для самостоятельной реализации."""
+"""Симуляция отжига на перестановках с геометрическим охлаждением."""
 
 from __future__ import annotations
 
 import random
+import math
 from math import isfinite
 
 from .optimization import BudgetedObjective, Optimizer
@@ -11,8 +12,6 @@ from .optimization import BudgetedObjective, Optimizer
 class SimulatedAnnealing(Optimizer):
     """Отжиг на перестановках в режиме black-box.
 
-    Температуры по умолчанию — стартовые значения для каркаса, не результат
-    настройки. Подбирай параметры только на тренировочных экземплярах.
     """
 
     def __init__(
@@ -37,22 +36,36 @@ class SimulatedAnnealing(Optimizer):
         self.final_temperature = float(final_temperature)
 
     def _initial_permutation(self, n: int, rng: random.Random) -> list[int]:
-        """Верни случайную перестановку всех n клиентов без депо."""
-        # TODO: Создай начальное решение, используя переданный rng.
-        raise NotImplementedError("TODO: реализуй SimulatedAnnealing._initial_permutation")
+
+        permutation = list(range(n))
+        rng.shuffle(permutation)
+        return permutation
 
     def _mutate(self, current: list[int], rng: random.Random) -> list[int]:
-        """Верни соседнюю перестановку, не меняя current."""
-        # TODO: Реализуй выбранный оператор мутации, например инверсию.
-        # Из данных экземпляра доступно только n; остальные данные использовать нельзя.
-        raise NotImplementedError("TODO: реализуй SimulatedAnnealing._mutate")
+
+        inversion_indexes = (rng.choice(current),rng.choice(current))
+        i,j = inversion_indexes
+        copy = current.copy()
+        max_ = max(i,j)
+        min_ = min(i,j)
+        copy[min_:max_+1] = copy[min_:max_+1][::-1]
+
+        return copy
+
 
     def _temperature(self, evaluations: int, budget: int) -> float:
-        """Верни температуру для текущего числа уже выполненных оценок."""
-        # TODO: Выбери и реализуй закон охлаждения от self.initial_temperature
-        # до self.final_temperature. Зафиксируй смысл evaluations и границы расписания.
-        # Учти небольшой бюджет, в том числе budget == 1, чтобы избежать деления на ноль.
-        raise NotImplementedError("TODO: реализуй SimulatedAnnealing._temperature")
+
+        if budget == 1:
+            return self.initial_temperature
+        if budget == 2:
+            return self.initial_temperature
+        if budget > 2:
+            s = (evaluations-1)/(budget-2)
+            t = self.initial_temperature*(self.final_temperature/self.initial_temperature)**s
+            return t
+
+
+
 
     def _accept(
         self,
@@ -61,17 +74,27 @@ class SimulatedAnnealing(Optimizer):
         temperature: float,
         rng: random.Random,
     ) -> bool:
-        """Реши, заменяет ли уже оценённый кандидат текущее решение."""
-        # TODO: Реализуй принятие улучшений и вероятностное принятие ухудшений.
-        # Для ухудшения используй правило отжига exp(-delta / temperature).
-        # Случайные решения принимай через rng; fitness здесь повторно не вычисляй.
-        raise NotImplementedError("TODO: реализуй SimulatedAnnealing._accept")
+
+        delta = candidate_cost-current_cost
+        if delta < 0:
+            p = 1
+        if delta >=0:
+            p = math.exp(-delta/temperature)
+
+        return p>rng.random()
+
+
 
     def _optimize(self, objective: BudgetedObjective, rng: random.Random) -> None:
-        """Организуй поиск; учёт бюджета, истории и лучшего решения уже готов."""
-        # TODO: Свяжи начальное решение, мутацию, температуру и принятие в цикл.
-        # Все оценки делай через objective.evaluate(...), включая начальную.
-        # Ориентируйся на objective.remaining, objective.evaluations и objective.budget.
-        # Текущее решение может ухудшаться; лучшее за весь запуск хранит objective.
-        # Возвращать OptimizationResult не нужно — это делает унаследованный solve().
-        raise NotImplementedError("TODO: реализуй SimulatedAnnealing._optimize")
+
+        n = self.instance.n
+        perm = self._initial_permutation(n,rng)
+        cost = objective.evaluate(perm)
+
+        while objective.remaining:
+            mutation = self._mutate(perm,rng)
+            temp = self._temperature(objective.evaluations,objective.budget)
+            candidate_cost = objective.evaluate(mutation)
+            if self._accept(cost,candidate_cost,temp,rng):
+                cost = candidate_cost
+                perm = mutation

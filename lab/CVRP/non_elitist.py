@@ -1,4 +1,4 @@
-"""Каркас неэлитического (1, lambda)-ЭА для самостоятельной реализации."""
+"""Неэлитический (1, lambda)-ЭА на перестановках."""
 
 from __future__ import annotations
 
@@ -10,8 +10,6 @@ from .optimization import BudgetedObjective, Optimizer
 class NonElitistEA(Optimizer):
     """Один родитель, несколько потомков; следующий родитель — из потомков.
 
-    Режим black-box: из self.instance используй только n.
-    Конструктор готов; все алгоритмические методы ниже нужно реализовать.
     """
 
     def __init__(
@@ -29,30 +27,46 @@ class NonElitistEA(Optimizer):
         self.offspring_count = offspring_count
 
     def _initial_permutation(self, n: int, rng: random.Random) -> list[int]:
-        """Верни случайную перестановку 0, ..., n - 1; депо в неё не входит."""
-        # TODO: Создай начальное решение, используя только переданный rng.
-        raise NotImplementedError("TODO: реализуй NonElitistEA._initial_permutation")
 
-    def _mutate(self, parent: list[int], rng: random.Random) -> list[int]:
-        """Верни потомка — корректную перестановку; parent не изменяй."""
-        # TODO: Реализуй мутацию перестановки, например случайную инверсию.
-        # Не используй расстояния, спрос, вместимость или восстановление маршрутов.
-        raise NotImplementedError("TODO: реализуй NonElitistEA._mutate")
+        permutation = list(range(n))
+        rng.shuffle(permutation)
+        return permutation
+
+    def _mutate(self, current: list[int], rng: random.Random) -> list[int]:
+
+        inversion_indexes = (rng.choice(current),rng.choice(current))
+        i,j = inversion_indexes
+        copy = current.copy()
+        max_ = max(i,j)
+        min_ = min(i,j)
+        copy[min_:max_+1] = copy[min_:max_+1][::-1]
+
+        return copy
 
     def _select_next_parent(
         self, offspring: list[tuple[list[int], float]]
     ) -> tuple[list[int], float]:
-        """Выбери следующего родителя из непустого списка (перестановка, стоимость)."""
-        # TODO: Реализуй отбор среди уже оценённых потомков.
-        # Для (1, lambda)-ЭА старый родитель в отборе не участвует:
-        # новый родитель может оказаться хуже старого. Повторно fitness не считай.
-        raise NotImplementedError("TODO: реализуй NonElitistEA._select_next_parent")
+
+        idx_by_col = min(range(len(offspring)), key=lambda i: offspring[i][1])
+
+        return offspring[idx_by_col]
+
 
     def _optimize(self, objective: BudgetedObjective, rng: random.Random) -> None:
-        """Организуй поиск в рамках objective.budget; solve() уже готов в Optimizer."""
-        # TODO: Свяжи начальное решение, мутацию и отбор в цикл поиска.
-        # Все оценки, в том числе начальную, делай через objective.evaluate(...).
-        # Число потомков задаёт self.offspring_count; остаток — objective.remaining.
-        # Продумай последнее неполное поколение, когда остаток меньше числа потомков.
-        # Лучшее решение и историю уже сохраняет objective; возвращать результат не нужно.
-        raise NotImplementedError("TODO: реализуй NonElitistEA._optimize")
+
+        parent = self._initial_permutation(self.instance.n, rng)
+
+        cost = objective.evaluate(parent)
+
+        if objective.budget == 1:
+            return
+
+
+        while objective.remaining:
+            children = []
+            for _ in range(self.offspring_count):
+               if objective.remaining != 0:
+                   mutated = self._mutate(parent,rng)
+                   cost = objective.evaluate(mutated)
+                   children.append((mutated,cost))
+            parent,_ = self._select_next_parent(children)
