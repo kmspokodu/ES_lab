@@ -1,9 +1,11 @@
 """CVRP laboratory tools."""
 
 from .baseline import GreedyInitializedEA, OnePlusOneEA
+from .adaptive_step import AdaptiveStepEA
 from .cvrp_solver import CVRPSolver
 from .evaluation import EvaluationReport, evaluate_optimizer
 from .greedy import GreedyNearestNeighbor, nearest_neighbor_permutation
+from .fixed_step import FixedStepEA
 from .metrics import BestSoFarCost, QualityMetric
 from .non_elitist import NonElitistEA
 from .optimization import (
@@ -16,11 +18,13 @@ from .problem import ProblemInstance, available_instances, load_instance, make_f
 from .simulated_annealing import SimulatedAnnealing
 
 __all__ = [
+    "AdaptiveStepEA",
     "BestSoFarCost",
     "BudgetExhausted",
     "BudgetedObjective",
     "CVRPSolver",
     "EvaluationReport",
+    "FixedStepEA",
     "GreedyInitializedEA",
     "GreedyNearestNeighbor",
     "NonElitistEA",

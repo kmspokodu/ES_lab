@@ -11,6 +11,8 @@ from importlib import resources
 from pathlib import Path
 
 from ..baseline import GreedyInitializedEA, OnePlusOneEA
+from ..adaptive_step import AdaptiveStepEA
+from ..fixed_step import FixedStepEA
 from ..non_elitist import NonElitistEA
 from ..simulated_annealing import SimulatedAnnealing
 
@@ -20,6 +22,8 @@ SOLVERS = {
     "greedy-ea": GreedyInitializedEA,
     "non-elitist": NonElitistEA,
     "annealing": SimulatedAnnealing,
+    "fixed-step": FixedStepEA,
+    "adaptive-step": AdaptiveStepEA,
 }
 BANDS = ((100, 299), (300, 499), (500, 699), (700, 899), (900, 1000))
 DEBUG_INSTANCES = ["X-n101-k25"]
