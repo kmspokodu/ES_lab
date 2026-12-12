@@ -1,0 +1,119 @@
+"""Export a descriptive comparison after CVRP.experiments summarize."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+from pathlib import Path
+
+from CVRP.experiments.runner import load_manifest
+
+
+def export_comparison(batch: Path) -> Path:
+    manifest = load_manifest(batch)
+    plan = manifest["identity"]["plan"]
+    report = batch / "reports"
+    with (report / "summary.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    expected = {}
+    for spec in plan["runs"]:
+        key = (spec["instance"], spec["algorithm"])
+        expected[key] = expected.get(key, 0) + 1
+    groups = {(row["instance"], row["algorithm"]): row for row in rows}
+    if len(groups) != len(rows) or set(groups) != set(expected):
+        raise ValueError("Summary groups do not match the saved plan; rerun summarize")
+    if any(int(groups[key]["completed"]) != count or int(groups[key]["planned"]) != count
+           for key, count in expected.items()):
+        raise ValueError("Comparison requires all planned runs; resume and summarize first")
+    instances = list(dict.fromkeys(spec["instance"] for spec in plan["runs"]))
+    algorithms = list(dict.fromkeys(spec["algorithm"] for spec in plan["runs"]))
+    if not {"baseline", "greedy-ea"} <= set(algorithms):
+        raise ValueError("Both baseline and greedy-ea groups are required")
+    means = {key: float(row["mean_Q_B"]) for key, row in groups.items()}
+
+    def improvement(instance, algorithm, reference):
+        cost = means[(instance, reference)]
+        if cost <= 0:
+            raise ValueError("Relative improvement requires a positive reference cost")
+        return (cost - means[(instance, algorithm)]) / cost * 100
+
+    table = ["| Экземпляр | " + " | ".join(algorithms) + " |",
+             "| --- | " + " | ".join("---:" for _ in algorithms) + " |"]
+    for name in instances:
+        table.append("| " + name + " | " + " | ".join(f"{means[(name, algorithm)]:.1f}" for algorithm in algorithms) + " |")
+    comparisons = []
+    for instance in instances:
+        for algorithm in algorithms:
+            comparisons.append({"instance": instance, "algorithm": algorithm,
+                                "mean_Q_B": means[(instance, algorithm)],
+                                "improvement_vs_baseline_pct": improvement(instance, algorithm, "baseline"),
+                                "improvement_vs_greedy_ea_pct": improvement(instance, algorithm, "greedy-ea")})
+    with (report / "comparison.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(comparisons[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(comparisons)
+    own = [name for name in algorithms if name not in ("baseline", "greedy-ea")]
+    lines = ["# Сравнение средних результатов", "",
+             f'Профиль: **{plan["profile"]}**, набор: **{plan["split"]}**. '
+             f'Завершены все **{len(plan["runs"])}** запусков.', "",
+             f'Коммит исходников: `{manifest["identity"]["provenance"]["git_revision"]}`.', "",
+             "## Среднее Q_B", "", "Меньшая стоимость лучше. Средние считаются отдельно для каждого экземпляра.", "",
+             *table, "", "## Относительное улучшение", "",
+             "Положительное значение означает меньшую среднюю стоимость у алгоритма; отрицательное — большую.", "",
+             "Формула: `(среднее прототипа − среднее алгоритма) / среднее прототипа × 100%`.", "",
+             "| Экземпляр | Алгоритм | К baseline, % | К greedy-ea, % |",
+             "| --- | --- | ---: | ---: |"]
+    for row in comparisons:
+        if row["algorithm"] in own:
+            lines.append(f'| {row["instance"]} | {row["algorithm"]} | '
+                         f'{row["improvement_vs_baseline_pct"]:+.2f} | {row["improvement_vs_greedy_ea_pct"]:+.2f} |')
+    lines += ["", "## Наблюдения", ""]
+    for algorithm in own:
+        for reference in ("baseline", "greedy-ea"):
+            count = sum(means[(name, algorithm)] < means[(name, reference)] for name in instances)
+            lines.append(f"- `{algorithm}` имеет меньшее среднее Q_B, чем `{reference}`, на **{count}/{len(instances)}** экземплярах.")
+    lines += ["", "Это описательное сравнение текущих параметров. Статистические тесты здесь не выполняются; "
+              "по этой таблице не заявляется статистически доказанное превосходство.", "",
+              "Тренировочная выборка используется для анализа и настройки. Итоговое сравнение требует "
+              "отдельного запуска на зафиксированной тестовой выборке после выбора параметров.", "",
+              "## Параметры и повторение анализа", ""]
+    for algorithm in plan["config"]["algorithms"]:
+        lines.append(f'- `{algorithm["id"]}`: параметры `{algorithm["parameters"]}`, seed `{algorithm["seeds"]}`.')
+    lines += ["", "Полные конфигурация, выборка и план находятся в `../manifest.json`, "
+              "индивидуальные результаты и истории — в `../runs/`. Таблицы `runs.csv`, `summary.csv` "
+              "и графики по экземплярам получены командой `python -m CVRP.experiments summarize --output <batch>`.", "",
+              "Этот документ, `comparison.csv` и общий график воспроизводятся из `lab/`:", "",
+              "```bash", "python experiments/compare_training.py --batch <batch>", "```", ""]
+    target = report / "COMPARISON.md"
+    target.write_text("\n".join(lines), encoding="utf-8")
+
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    plotted = [name for name in algorithms if name != "baseline"]
+    x = np.arange(len(instances))
+    width = 0.8 / len(plotted)
+    fig, ax = plt.subplots(figsize=(11, 5))
+    for index, algorithm in enumerate(plotted):
+        ax.bar(x + (index - (len(plotted) - 1) / 2) * width,
+               [improvement(name, algorithm, "baseline") for name in instances],
+               width=width, label=algorithm)
+    ax.axhline(0, color="black", linewidth=0.8)
+    ax.set_xticks(x, instances, rotation=15)
+    ax.set_ylabel("Improvement in mean Q_B vs baseline (%)")
+    ax.set_title(f'{plan["profile"]}: positive = lower mean cost; {len(plan["runs"])} completed runs')
+    ax.grid(axis="y", alpha=0.25)
+    ax.set_axisbelow(True)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(report / "comparison.png", dpi=150)
+    plt.close(fig)
+    return target
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--batch", type=Path, required=True)
+    args = parser.parse_args()
+    print(export_comparison(args.batch))

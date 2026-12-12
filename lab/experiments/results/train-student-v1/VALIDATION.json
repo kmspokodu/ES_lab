@@ -1,0 +1,20 @@
+{
+  "runs": 400,
+  "groups": 20,
+  "repeats_per_group": 20,
+  "train_instances": [
+    "X-n256-k16",
+    "X-n420-k130",
+    "X-n561-k42",
+    "X-n819-k171",
+    "X-n979-k58"
+  ],
+  "backend": "cpp",
+  "budget": "100*n",
+  "source_commit": "08ea005728c3db926671fe2c77709d8c94e2afd7",
+  "source_matches_manifest": true,
+  "best_costs_recomputed": true,
+  "route_capacities_verified": true,
+  "test_instances_used": false,
+  "sum_solver_seconds": 1142.764147013775
+}
