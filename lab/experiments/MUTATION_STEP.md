@@ -125,3 +125,8 @@ train — 400 с бюджетом 100n. Итоговый test запускает
 и окна успешности. Сравни адаптивный вариант с фиксированным и с обоими
 прототипами по Q_B. На одном экземпляре покажи theta и лучшую стоимость.
 Побеждать прототипы для полного балла этого пункта не обязательно.
+
+Первая тренировочная серия из 400 запусков сохранена в
+[results/train-adaptation-v1](results/train-adaptation-v1/README.md):
+[сравнение средних](results/train-adaptation-v1/reports/COMPARISON.md),
+[график адаптации](results/train-adaptation-v1/reports/mutation-step--adaptive-step--X-n256-k16--600.png).
