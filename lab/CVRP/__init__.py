@@ -3,6 +3,7 @@
 from .baseline import GreedyInitializedEA, OnePlusOneEA
 from .adaptive_step import AdaptiveStepEA
 from .cvrp_solver import CVRPSolver
+from .eda import EdgeHistogramEDA
 from .evaluation import EvaluationReport, evaluate_optimizer
 from .greedy import GreedyNearestNeighbor, nearest_neighbor_permutation
 from .fixed_step import FixedStepEA
@@ -23,6 +24,7 @@ __all__ = [
     "BudgetExhausted",
     "BudgetedObjective",
     "CVRPSolver",
+    "EdgeHistogramEDA",
     "EvaluationReport",
     "FixedStepEA",
     "GreedyInitializedEA",
