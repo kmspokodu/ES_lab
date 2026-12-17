@@ -1,0 +1,24 @@
+{
+  "control_spec": {
+    "algorithm": "eda",
+    "backend": "cpp",
+    "budget": 97800,
+    "instance": "X-n979-k58",
+    "n": 978,
+    "parameters": {
+      "elite_size": 10,
+      "population_size": 50,
+      "smoothing": 0.1
+    },
+    "seed": 700,
+    "solver": "eda"
+  },
+  "note": "Per-run elapsed times include concurrent CPU load; use Q_B for quality comparison.",
+  "scheduling": "control first, then longest jobs first",
+  "started_utc": "2026-12-17T22:11:45.907237+00:00",
+  "workers": 4,
+  "writer_pid": 15628,
+  "finished_utc": "2026-12-17T23:11:43.034032+00:00",
+  "wall_elapsed_seconds": 3597.126795,
+  "launcher_sha256": "591b48fd8da9038ae2a04936a704b60a2fa51103cd16879cef7977d6663259a7"
+}
