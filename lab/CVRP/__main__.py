@@ -16,6 +16,7 @@ from .greedy import GreedyNearestNeighbor
 from .metrics import BestSoFarCost
 from .non_elitist import NonElitistEA
 from .problem import available_instances, load_instance
+from .quality_diversity import RouteCountQD
 from .simulated_annealing import SimulatedAnnealing
 
 
@@ -27,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--solver",
         choices=("baseline", "greedy", "greedy-ea", "student", "non-elitist", "annealing",
-                 "fixed-step", "adaptive-step", "eda"),
+                 "fixed-step", "adaptive-step", "eda", "qd"),
         default="baseline",
     )
     parser.add_argument("--seed", type=int, default=42)
@@ -55,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
             "fixed-step": FixedStepEA,
             "adaptive-step": AdaptiveStepEA,
             "eda": EdgeHistogramEDA,
+            "qd": RouteCountQD,
         }[args.solver]
         optimizer = solver_class(
             instance, budget=args.budget, seed=args.seed, backend=args.backend

@@ -15,6 +15,7 @@ from ..adaptive_step import AdaptiveStepEA
 from ..eda import EdgeHistogramEDA
 from ..fixed_step import FixedStepEA
 from ..non_elitist import NonElitistEA
+from ..quality_diversity import RouteCountQD
 from ..simulated_annealing import SimulatedAnnealing
 
 SCHEMA_VERSION = 1
@@ -26,6 +27,7 @@ SOLVERS = {
     "fixed-step": FixedStepEA,
     "adaptive-step": AdaptiveStepEA,
     "eda": EdgeHistogramEDA,
+    "qd": RouteCountQD,
 }
 BANDS = ((100, 299), (300, 499), (500, 699), (700, 899), (900, 1000))
 DEBUG_INSTANCES = ["X-n101-k25"]
