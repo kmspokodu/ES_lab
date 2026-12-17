@@ -48,6 +48,8 @@ def export_comparison(batch: Path) -> Path:
                                 "mean_Q_B": means[(instance, algorithm)],
                                 "improvement_vs_baseline_pct": improvement(instance, algorithm, "baseline"),
                                 "improvement_vs_greedy_ea_pct": improvement(instance, algorithm, "greedy-ea")})
+            if "fixed-step" in algorithms:
+                comparisons[-1]["improvement_vs_fixed_step_pct"] = improvement(instance, algorithm, "fixed-step")
     with (report / "comparison.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(comparisons[0]), lineterminator="\n")
         writer.writeheader()
@@ -72,6 +74,17 @@ def export_comparison(batch: Path) -> Path:
         for reference in ("baseline", "greedy-ea"):
             count = sum(means[(name, algorithm)] < means[(name, reference)] for name in instances)
             lines.append(f"- `{algorithm}` имеет меньшее среднее Q_B, чем `{reference}`, на **{count}/{len(instances)}** экземплярах.")
+    if {"fixed-step", "adaptive-step"} <= set(algorithms):
+        lines += ["", "## Адаптивный и фиксированный варианты", "",
+                  "Положительный процент означает меньшую среднюю стоимость у адаптивного варианта.", "",
+                  "| Экземпляр | fixed-step | adaptive-step | Улучшение, % |",
+                  "| --- | ---: | ---: | ---: |"]
+        for name in instances:
+            lines.append(f'| {name} | {means[(name, "fixed-step")]:.1f} | '
+                         f'{means[(name, "adaptive-step")]:.1f} | '
+                         f'{improvement(name, "adaptive-step", "fixed-step"):+.2f} |')
+        count = sum(means[(name, "adaptive-step")] < means[(name, "fixed-step")] for name in instances)
+        lines += ["", f"Адаптивный вариант имеет меньшее среднее Q_B на **{count}/{len(instances)}** экземплярах."]
     lines += ["", "Это описательное сравнение текущих параметров. Статистические тесты здесь не выполняются; "
               "по этой таблице не заявляется статистически доказанное превосходство.", "",
               "Тренировочная выборка используется для анализа и настройки. Итоговое сравнение требует "

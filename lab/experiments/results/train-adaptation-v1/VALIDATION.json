@@ -1,0 +1,27 @@
+{
+  "runs": 400,
+  "groups": 20,
+  "repeats_per_group": 20,
+  "train_instances": [
+    "X-n256-k16",
+    "X-n420-k130",
+    "X-n561-k42",
+    "X-n819-k171",
+    "X-n979-k58"
+  ],
+  "backend": "cpp",
+  "budget": "100*n",
+  "source_commit": "0144eec1c1ec86edb9ebf2bb27a32b54f5dac90c",
+  "source_matches_manifest": true,
+  "best_costs_recomputed": true,
+  "route_capacities_verified": true,
+  "test_instances_used": false,
+  "sum_solver_seconds": 1047.1419193389738,
+  "diagnostic_runs_checked": 200,
+  "diagnostic_alignment_verified": true,
+  "strict_success_flags_verified": true,
+  "zero_mutations_spend_budget": true,
+  "theta_window_updates_verified": true,
+  "diagnostic_summary": "reports/diagnostics-summary.csv",
+  "baseline_reference_runs_matched": 200
+}
