@@ -1,4 +1,4 @@
-"""Каркас адаптации интенсивности мутации с общей основой FixedStepEA."""
+"""Адаптация интенсивности мутации по доле строгих улучшений."""
 
 from __future__ import annotations
 
@@ -6,11 +6,6 @@ from .fixed_step import FixedStepEA, _positive_float
 
 
 class AdaptiveStepEA(FixedStepEA):
-    """Тот же поиск и мутация, но другое обновление theta.
-
-    Параметры конструктора — начальные настройки для реализации, не результат
-    экспериментов. Правило адаптации нужно выбрать, реализовать и описать.
-    """
 
     def __init__(
         self,
@@ -40,10 +35,16 @@ class AdaptiveStepEA(FixedStepEA):
             raise ValueError("Require theta_min <= theta <= theta_max")
 
     def _update_theta(self, theta: float, success_rate: float) -> float:
-        """Верни новое theta по доле строгих улучшений в завершённом окне."""
-        # TODO: Выбери правило изменения theta через target_success_rate
-        # и adaptation_factor. Обоснуй направление изменения при успехах/неудачах.
-        # Результат ограничь диапазоном [theta_min, theta_max].
-        # Не меняй self.theta: это начальный параметр повторного запуска solve().
-        # Начальное решение не является попыткой мутации и не входит в success_rate.
-        raise NotImplementedError("TODO: реализуй AdaptiveStepEA._update_theta")
+
+        if success_rate > self.target_success_rate:
+            new_theta = theta * self.adaptation_factor
+        elif success_rate < self.target_success_rate:
+            new_theta = theta / self.adaptation_factor
+        else:
+            new_theta = theta
+
+        if new_theta < self.theta_min:
+            return self.theta_min
+        if new_theta > self.theta_max:
+            return self.theta_max
+        return new_theta

@@ -1,9 +1,9 @@
-"""Каркас (1+1)-ЭА с фиксированной интенсивностью мутации."""
+"""(1+1)-ЭА с фиксированной интенсивностью мутации."""
 
 from __future__ import annotations
 
 import random
-from math import isfinite
+from math import exp, isfinite
 
 from .optimization import BudgetedObjective, Optimizer
 
@@ -21,12 +21,11 @@ def _positive_float(value, name: str) -> float:
 
 
 class FixedStepEA(Optimizer):
-    """Общая основа фиксированного и адаптивного вариантов; поиск остаётся TODO.
+    """Общая основа фиксированного и адаптивного вариантов (1+1)-ЭА.
 
     Число инверсий R имеет распределение Пуассона с параметром theta.
     Режим black-box: из self.instance доступно только n.
     """
-
     def __init__(
         self,
         instance,
@@ -44,38 +43,51 @@ class FixedStepEA(Optimizer):
         self.update_interval = update_interval
         self.diagnostics: dict[str, list] = {}
 
+
+
     def _initial_permutation(self, n: int, rng: random.Random) -> list[int]:
-        """Верни случайную перестановку всех n клиентов без депо."""
-        # TODO: Используй переданный rng. Начальную оценку делает _optimize.
-        raise NotImplementedError("TODO: реализуй FixedStepEA._initial_permutation")
+        permutation = list(range(n))
+        rng.shuffle(permutation)
+        return permutation
 
     def _sample_inversion_count(self, theta: float, rng: random.Random) -> int:
-        """Верни целое R >= 0 из распределения Пуассона с E[R] = theta."""
-        # TODO: Реализуй выборку через переданный rng; глобальную случайность не используй.
-        # R == 0 допустимо. Не подменяй распределение правилом max(1, R).
-        raise NotImplementedError("TODO: реализуй FixedStepEA._sample_inversion_count")
+
+        if theta <= 0.0:
+            return 0
+        # Метод Кнута: R = max k, для которого prod_{i=1..k} U_i > exp(-theta).
+        limit = exp(-theta)
+        k = 0
+        p = 1.0
+        while True:
+            p *= rng.random()
+            if p <= limit:
+                return k
+            k += 1
 
     def _mutate(
         self, parent: list[int], inversion_count: int, rng: random.Random
     ) -> list[int]:
-        """Верни новую перестановку после R последовательных инверсий."""
-        # TODO: Примени inversion_count инверсий к копии; parent не изменяй.
-        # При R == 0 верни отдельную неизменённую копию.
-        # Весь потомок получает одну оценку: промежуточные инверсии не оцениваются.
-        raise NotImplementedError("TODO: реализуй FixedStepEA._mutate")
+
+        child = parent.copy()
+        n = len(child)
+        if n < 2 or inversion_count == 0:
+            return child
+        for _ in range(inversion_count):
+            i = rng.randrange(n)
+            j = rng.randrange(n)
+            if i == j:
+                continue
+            lo, hi = (i, j) if i < j else (j, i)
+            child[lo : hi + 1] = child[lo : hi + 1][::-1]
+        return child
+
 
     def _accept(self, parent_cost: float, candidate_cost: float) -> bool:
-        """Определи, заменяет ли уже оценённый кандидат родителя."""
-        # TODO: Реализуй одинаковое правило отбора для обоих вариантов (1+1)-ЭА.
-        # Например, принимать стоимость <= текущей; для статистики успеха
-        # отдельно учитывай только строгое улучшение, а не равенство.
-        raise NotImplementedError("TODO: реализуй FixedStepEA._accept")
+        return candidate_cost <= parent_cost
 
     def _update_theta(self, theta: float, success_rate: float) -> float:
-        """Верни интенсивность для следующего окна поиска."""
-        # TODO: В фиксированном варианте верни theta без изменения.
-        # success_rate передаётся ради общего интерфейса с AdaptiveStepEA.
-        raise NotImplementedError("TODO: реализуй FixedStepEA._update_theta")
+        return theta
+
 
     def _record_diagnostics(
         self,
@@ -84,22 +96,64 @@ class FixedStepEA(Optimizer):
         inversion_count: int | None,
         improved: bool | None,
     ) -> None:
-        """Добавь одну согласованную запись в JSON-совместимые списки diagnostics."""
-        # TODO: Ключи: evaluation, theta, inversion_count, improved.
-        # Одна запись на официальную оценку, включая начальную.
-        # Для начальной записи R и improved равны None.
-        # theta — параметр, использованный для генерации данного кандидата,
-        # а не новое значение после адаптации; начальная запись хранит self.theta.
-        raise NotImplementedError("TODO: реализуй FixedStepEA._record_diagnostics")
+        self.diagnostics.setdefault("evaluation", []).append(int(evaluation))
+        self.diagnostics.setdefault("theta", []).append(float(theta))
+        self.diagnostics.setdefault("inversion_count", []).append(
+            None if inversion_count is None else int(inversion_count)
+        )
+        self.diagnostics.setdefault("improved", []).append(
+            None if improved is None else bool(improved)
+        )
+
 
     def _optimize(self, objective: BudgetedObjective, rng: random.Random) -> None:
-        """Общий цикл двух вариантов; результат собирает готовый solve()."""
-        # TODO: Реализуй цикл (1+1)-ЭА, связывающий методы выше.
-        # В начале каждого solve сбрось диагностику и начни с локального theta = self.theta.
-        # Все оценки, в том числе начальная и R == 0, идут через objective.evaluate.
-        # Строгое улучшение сравнивай со стоимостью родителя до его замены.
-        # Через update_interval кандидатов рассчитай долю строгих улучшений
-        # и вызови self._update_theta(...). Определи правило для последнего неполного окна.
-        # Сначала запиши theta, использованный кандидатом, затем обновляй следующий шаг.
-        # Остаток бюджета, историю и глобально лучшее решение ведёт objective.
-        raise NotImplementedError("TODO: реализуй FixedStepEA._optimize")
+        self.diagnostics = {}
+
+        theta = self.theta
+        parent = self._initial_permutation(self.instance.n, rng)
+        parent_cost = objective.evaluate(parent)
+
+        self._record_diagnostics(
+            evaluation=objective.evaluations,
+            theta=theta,
+            inversion_count=None,
+            improved=None,
+        )
+
+        if objective.remaining == 0:
+            return
+
+        window_successes = 0
+        window_count = 0
+
+        while objective.remaining > 0:
+            r = self._sample_inversion_count(theta, rng)
+            candidate = self._mutate(parent, r, rng)
+            candidate_cost = objective.evaluate(candidate)
+
+            strictly_improved = candidate_cost < parent_cost
+            accepted = self._accept(parent_cost, candidate_cost)
+
+            self._record_diagnostics(
+                evaluation=objective.evaluations,
+                theta=theta,
+                inversion_count=r,
+                improved=strictly_improved,
+            )
+
+            window_count += 1
+            if strictly_improved:
+                window_successes += 1
+
+            if accepted:
+                parent = candidate
+                parent_cost = candidate_cost
+
+            window_finished = window_count >= self.update_interval
+            budget_exhausted = objective.remaining == 0
+            if window_count > 0 and (window_finished or budget_exhausted):
+                success_rate = window_successes / window_count
+                theta = self._update_theta(theta, success_rate)
+                theta = _positive_float(theta, "theta")
+                window_successes = 0
+                window_count = 0
