@@ -1,0 +1,37 @@
+{
+  "python": "3.13.5",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "numpy": "2.5.5",
+  "seed": 700,
+  "results": [
+    {
+      "n": 255,
+      "samples_per_trial": 100,
+      "trials": 3,
+      "elite_size": 10,
+      "smoothing": 0.1,
+      "fit_seconds": 0.0029018750065006316,
+      "prepare_seconds": 0.0016260839911410585,
+      "dense_sample_seconds": 0.001932476670044707,
+      "compact_sample_seconds": 0.0001968245800526347,
+      "sampling_speedup": 9.818268986159785,
+      "estimated_generation_50_speedup": 6.926327953036884,
+      "note": "Median timings. Generation estimate includes fit and preparation, excludes fitness."
+    },
+    {
+      "n": 978,
+      "samples_per_trial": 100,
+      "trials": 3,
+      "elite_size": 10,
+      "smoothing": 0.1,
+      "fit_seconds": 0.05153562499617692,
+      "prepare_seconds": 0.022610250001889654,
+      "dense_sample_seconds": 0.029596095840097404,
+      "compact_sample_seconds": 0.00084629416000098,
+      "sampling_speedup": 34.97140502548562,
+      "estimated_generation_50_speedup": 13.14900181313557,
+      "note": "Median timings. Generation estimate includes fit and preparation, excludes fitness."
+    }
+  ],
+  "eda_source_sha256": "3fa8c38c6dc98d499470970a0ddca7edfdfb275609fc9ad88eef4106e4297188"
+}

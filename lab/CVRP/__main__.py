@@ -10,6 +10,7 @@ from .baseline import GreedyInitializedEA, OnePlusOneEA
 from .adaptive_step import AdaptiveStepEA
 from .fixed_step import FixedStepEA
 from .cvrp_solver import CVRPSolver
+from .eda import EdgeHistogramEDA
 from .evaluation import evaluate_optimizer
 from .greedy import GreedyNearestNeighbor
 from .metrics import BestSoFarCost
@@ -26,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--solver",
         choices=("baseline", "greedy", "greedy-ea", "student", "non-elitist", "annealing",
-                 "fixed-step", "adaptive-step"),
+                 "fixed-step", "adaptive-step", "eda"),
         default="baseline",
     )
     parser.add_argument("--seed", type=int, default=42)
@@ -53,6 +54,7 @@ def main(argv: list[str] | None = None) -> int:
             "annealing": SimulatedAnnealing,
             "fixed-step": FixedStepEA,
             "adaptive-step": AdaptiveStepEA,
+            "eda": EdgeHistogramEDA,
         }[args.solver]
         optimizer = solver_class(
             instance, budget=args.budget, seed=args.seed, backend=args.backend

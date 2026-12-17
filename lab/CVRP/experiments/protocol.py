@@ -12,6 +12,7 @@ from pathlib import Path
 
 from ..baseline import GreedyInitializedEA, OnePlusOneEA
 from ..adaptive_step import AdaptiveStepEA
+from ..eda import EdgeHistogramEDA
 from ..fixed_step import FixedStepEA
 from ..non_elitist import NonElitistEA
 from ..simulated_annealing import SimulatedAnnealing
@@ -24,6 +25,7 @@ SOLVERS = {
     "annealing": SimulatedAnnealing,
     "fixed-step": FixedStepEA,
     "adaptive-step": AdaptiveStepEA,
+    "eda": EdgeHistogramEDA,
 }
 BANDS = ((100, 299), (300, 499), (500, 699), (700, 899), (900, 1000))
 DEBUG_INSTANCES = ["X-n101-k25"]

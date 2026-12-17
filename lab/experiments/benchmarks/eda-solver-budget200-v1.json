@@ -1,0 +1,22 @@
+{
+  "before": {
+    "seconds": 4.581481542001711,
+    "evaluations": 200,
+    "quality": 494847.0
+  },
+  "after": {
+    "seconds": 0.36260341700108256,
+    "evaluations": 200,
+    "quality": 491736.0
+  },
+  "instance": "X-n979-k58",
+  "end_to_end_speedup": 12.634965163574376,
+  "note": "One paired timing, budget 200. Includes model learning, preparation, sampling and C++ fitness; search trajectories differ.",
+  "python": "3.13.5",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "numpy": "2.5.5",
+  "eda_source_sha256": "3fa8c38c6dc98d499470970a0ddca7edfdfb275609fc9ad88eef4106e4297188",
+  "budget": 200,
+  "seed": 700,
+  "backend": "cpp"
+}
