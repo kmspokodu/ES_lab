@@ -1,0 +1,10 @@
+{
+  "note": "Per-run elapsed times include concurrent CPU load; use Q_B for quality comparison.",
+  "scheduling": "QD first, descending customer count, at most workers active jobs",
+  "started_utc": "2026-12-18T00:18:32.749890+00:00",
+  "workers": 4,
+  "writer_pid": 27257,
+  "finished_utc": "2026-12-18T01:04:14.948115+00:00",
+  "wall_elapsed_seconds": 2742.198225,
+  "launcher_sha256": "017f4dad5204522d3ef2d5ab3e97511fd8564bb06e375ac0fa5289973d6302b7"
+}

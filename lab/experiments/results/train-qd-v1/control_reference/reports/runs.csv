@@ -1,0 +1,2 @@
+algorithm,solver,instance,n,seed,budget,backend,profile,Q_B,parameters,evaluations,elapsed_seconds,git_revision
+qd,qd,X-n979-k58,978,800,97800,cpp,control,277063.0,"{""initial_samples"": 20}",97800,221.55271270900266,a537d178f50084a8d70456fc0df3848a0803c3d3

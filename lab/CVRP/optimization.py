@@ -72,6 +72,15 @@ class BudgetedObjective:
 
     __call__ = evaluate
 
+    def evaluate_with_route_count(self, permutation: Sequence[int]) -> tuple[float, int]:
+        """Evaluate once, then return the allowed QD descriptor for this point.
+
+        Route recovery follows the provided tie-breaking rule and costs no
+        additional fitness evaluation. QD receives only the number of routes.
+        """
+        cost = self.evaluate(permutation)
+        return cost, len(self.instance.routes(permutation))
+
 
 class Optimizer(ABC):
     """Base class for a seeded, budget-limited optimization run."""

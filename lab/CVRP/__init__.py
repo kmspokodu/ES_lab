@@ -16,6 +16,7 @@ from .optimization import (
     Optimizer,
 )
 from .problem import ProblemInstance, available_instances, load_instance, make_fitness
+from .quality_diversity import QDArchiveEntry, RouteCountQD
 from .simulated_annealing import SimulatedAnnealing
 
 __all__ = [
@@ -35,6 +36,8 @@ __all__ = [
     "Optimizer",
     "ProblemInstance",
     "QualityMetric",
+    "QDArchiveEntry",
+    "RouteCountQD",
     "SimulatedAnnealing",
     "available_instances",
     "evaluate_optimizer",
