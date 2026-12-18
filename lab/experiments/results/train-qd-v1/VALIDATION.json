@@ -1,0 +1,27 @@
+{
+  "runs": 300,
+  "groups": 15,
+  "repeats_per_group": 20,
+  "train_instances": [
+    "X-n256-k16",
+    "X-n420-k130",
+    "X-n561-k42",
+    "X-n819-k171",
+    "X-n979-k58"
+  ],
+  "source_commit": "b59bbf83306d1330903e43ff6edcc7c6d12c0527",
+  "backend": "cpp",
+  "budget": "100*n",
+  "workers": 4,
+  "source_matches_manifest": true,
+  "best_costs_recomputed": true,
+  "route_capacities_verified": true,
+  "test_instances_used": false,
+  "baseline_reference_runs_matched": 200,
+  "qd_diagnostic_histories_verified": 100,
+  "qd_archive_points_recomputed": 4716,
+  "qd_archive_route_counts_verified": true,
+  "prior_control_reproduced": true,
+  "sum_run_elapsed_seconds": 10888.82852583297,
+  "validated_utc": "2026-12-18T03:17:32.893880+00:00"
+}
