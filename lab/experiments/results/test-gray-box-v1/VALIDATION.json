@@ -1,0 +1,31 @@
+{
+  "runs": 400,
+  "groups": 20,
+  "repeats_per_group": 20,
+  "test_instances": [
+    "X-n153-k22",
+    "X-n115-k10",
+    "X-n459-k26",
+    "X-n367-k17",
+    "X-n513-k21",
+    "X-n613-k62",
+    "X-n749-k98",
+    "X-n856-k95",
+    "X-n936-k151",
+    "X-n957-k87"
+  ],
+  "training_instances_used": false,
+  "source_commit": "45ac5f645edda722d76c7ad4e09ae41f57133088",
+  "source_matches_manifest": true,
+  "protocol_sha256": "57540467dc0a9223b13b7cd455c75c33a8fd5fb73f0462604382885de9f15e11",
+  "protocol_committed_before_run": true,
+  "backend": "cpp",
+  "budget": "100*n",
+  "total_evaluations": 22832000,
+  "workers": 4,
+  "best_costs_recomputed_cpp": true,
+  "best_costs_recomputed_python": true,
+  "route_costs_and_capacities_verified": true,
+  "wall_seconds": 320.874421,
+  "validated_utc": "2026-12-19T17:46:23.661638+00:00"
+}

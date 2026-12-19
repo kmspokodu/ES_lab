@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "baseline_id": "greedy-ea",
+  "candidate_id": "guided",
+  "instances": [
+    "X-n153-k22",
+    "X-n115-k10",
+    "X-n459-k26",
+    "X-n367-k17",
+    "X-n513-k21",
+    "X-n613-k62",
+    "X-n749-k98",
+    "X-n856-k95",
+    "X-n936-k151",
+    "X-n957-k87"
+  ],
+  "total_runs": 400,
+  "repeats": 20,
+  "alpha": 0.05,
+  "n_resamples": 99999,
+  "permutation_seed_base": 2026121910,
+  "required_confirmed_wins": 2,
+  "alternative": "greater",
+  "correction": "Holm",
+  "config_digest": "298e2ef3da073be92ac0a059f17811e8339eafa09ec9aee054239055b7640e0b",
+  "selection_digest": "855ee14a7dd335933f45d5d093f2a5c8108bdd53452218aefadad2342f93218d",
+  "optimizer_files_sha256": {
+    "baseline.py": "edb59247d4216ccebb7fd53e9058b010f271fa3ccb097cb0b3080740977aea17",
+    "black_box.py": "34df0aaa70b272f8e47928396bc0d8a5db6ae528ec849edbc4c9c3527908ea6d",
+    "gray_box.py": "bbe687ce9b6b29cb48218ce772a48e3156457fe2ac60fb761b815a8de60aac9b",
+    "greedy.py": "032790a7a44cdb01c88d13942a31d80026f62b38081e4b6151c5a05fb7728f19",
+    "optimization.py": "0ef44011757c5ed2c82e4b86516a4758a6cef5901f45119cc2f6b47c05dfc7f4"
+  },
+  "analysis_files_sha256": {
+    "analyze_gray_box_final.py": "4cf4992f13b760f2925eedda218268f832b2b1380a1da7ee6912868f14848959",
+    "run_parallel.py": "fd186929f2d78252ad0982a10bb13fe8e1234dba150c7be5297ac473f2c470c3"
+  },
+  "protocol_markdown_sha256": "db2b49ffe9e8a232e5594f39b1fe1e921b51393e2f076449a605f75c926043bc"
+}

@@ -7,6 +7,7 @@ from .cvrp_solver import CVRPSolver
 from .eda import EdgeHistogramEDA
 from .evaluation import EvaluationReport, evaluate_optimizer
 from .greedy import GreedyNearestNeighbor, nearest_neighbor_permutation
+from .gray_box import GuidedMutationEA
 from .fixed_step import FixedStepEA
 from .metrics import BestSoFarCost, QualityMetric
 from .non_elitist import NonElitistEA
@@ -31,6 +32,7 @@ __all__ = [
     "FixedStepEA",
     "GreedyInitializedEA",
     "GreedyNearestNeighbor",
+    "GuidedMutationEA",
     "MixedMutationEA",
     "NonElitistEA",
     "OnePlusOneEA",

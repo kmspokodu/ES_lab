@@ -15,6 +15,7 @@ from ..black_box import MixedMutationEA
 from ..adaptive_step import AdaptiveStepEA
 from ..eda import EdgeHistogramEDA
 from ..fixed_step import FixedStepEA
+from ..gray_box import GuidedMutationEA
 from ..non_elitist import NonElitistEA
 from ..quality_diversity import RouteCountQD
 from ..simulated_annealing import SimulatedAnnealing
@@ -30,6 +31,7 @@ SOLVERS = {
     "eda": EdgeHistogramEDA,
     "qd": RouteCountQD,
     "black-box": MixedMutationEA,
+    "gray-box": GuidedMutationEA,
 }
 BANDS = ((100, 299), (300, 499), (500, 699), (700, 899), (900, 1000))
 DEBUG_INSTANCES = ["X-n101-k25"]

@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "selection": "selection.json",
+  "backend": "cpp",
+  "algorithms": [
+    {
+      "id": "baseline",
+      "solver": "baseline",
+      "parameters": {},
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ]
+    },
+    {
+      "id": "greedy-ea",
+      "solver": "greedy-ea",
+      "parameters": {},
+      "seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219
+      ]
+    },
+    {
+      "id": "greedy-mixed",
+      "solver": "gray-box",
+      "parameters": {
+        "neighbor_count": 20,
+        "guided_probability": 0.0,
+        "perturbation_strength": 4
+      },
+      "seeds": [
+        1400,
+        1401,
+        1402,
+        1403,
+        1404,
+        1405,
+        1406,
+        1407,
+        1408,
+        1409,
+        1410,
+        1411,
+        1412,
+        1413,
+        1414,
+        1415,
+        1416,
+        1417,
+        1418,
+        1419
+      ]
+    },
+    {
+      "id": "guided",
+      "solver": "gray-box",
+      "parameters": {
+        "neighbor_count": 20,
+        "guided_probability": 0.8,
+        "perturbation_strength": 4
+      },
+      "seeds": [
+        1500,
+        1501,
+        1502,
+        1503,
+        1504,
+        1505,
+        1506,
+        1507,
+        1508,
+        1509,
+        1510,
+        1511,
+        1512,
+        1513,
+        1514,
+        1515,
+        1516,
+        1517,
+        1518,
+        1519
+      ]
+    }
+  ],
+  "profiles": {
+    "smoke": {
+      "split": "train",
+      "instance_limit": 1,
+      "repeats": 2,
+      "budget_per_customer": 2
+    },
+    "train": {
+      "split": "train",
+      "repeats": 20,
+      "budget_per_customer": 100
+    },
+    "test": {
+      "split": "test",
+      "repeats": 20,
+      "budget_per_customer": 100
+    }
+  }
+}
