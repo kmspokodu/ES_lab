@@ -123,7 +123,7 @@ def export_comparison(batch: Path) -> Path:
     ax.set_title(f'{plan["profile"]}: positive = lower mean cost; {len(plan["runs"])} completed runs')
     ax.grid(axis="y", alpha=0.25)
     ax.set_axisbelow(True)
-    ax.legend()
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1))
     fig.tight_layout()
     fig.savefig(report / "comparison.png", dpi=150)
     plt.close(fig)
