@@ -14,6 +14,7 @@ from .cvrp_solver import CVRPSolver
 from .eda import EdgeHistogramEDA
 from .evaluation import evaluate_optimizer
 from .greedy import GreedyNearestNeighbor
+from .gray_box import GuidedMutationEA
 from .metrics import BestSoFarCost
 from .non_elitist import NonElitistEA
 from .problem import available_instances, load_instance
@@ -29,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--solver",
         choices=("baseline", "greedy", "greedy-ea", "student", "non-elitist", "annealing",
-                 "fixed-step", "adaptive-step", "eda", "qd", "black-box"),
+                 "fixed-step", "adaptive-step", "eda", "qd", "black-box", "gray-box"),
         default="baseline",
     )
     parser.add_argument("--seed", type=int, default=42)
@@ -59,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
             "eda": EdgeHistogramEDA,
             "qd": RouteCountQD,
             "black-box": MixedMutationEA,
+            "gray-box": GuidedMutationEA,
         }[args.solver]
         optimizer = solver_class(
             instance, budget=args.budget, seed=args.seed, backend=args.backend
