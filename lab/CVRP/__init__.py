@@ -1,6 +1,7 @@
 """CVRP laboratory tools."""
 
 from .baseline import GreedyInitializedEA, OnePlusOneEA
+from .black_box import MixedMutationEA
 from .adaptive_step import AdaptiveStepEA
 from .cvrp_solver import CVRPSolver
 from .eda import EdgeHistogramEDA
@@ -30,6 +31,7 @@ __all__ = [
     "FixedStepEA",
     "GreedyInitializedEA",
     "GreedyNearestNeighbor",
+    "MixedMutationEA",
     "NonElitistEA",
     "OnePlusOneEA",
     "OptimizationResult",

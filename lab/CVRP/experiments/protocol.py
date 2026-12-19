@@ -11,6 +11,7 @@ from importlib import resources
 from pathlib import Path
 
 from ..baseline import GreedyInitializedEA, OnePlusOneEA
+from ..black_box import MixedMutationEA
 from ..adaptive_step import AdaptiveStepEA
 from ..eda import EdgeHistogramEDA
 from ..fixed_step import FixedStepEA
@@ -28,6 +29,7 @@ SOLVERS = {
     "adaptive-step": AdaptiveStepEA,
     "eda": EdgeHistogramEDA,
     "qd": RouteCountQD,
+    "black-box": MixedMutationEA,
 }
 BANDS = ((100, 299), (300, 499), (500, 699), (700, 899), (900, 1000))
 DEBUG_INSTANCES = ["X-n101-k25"]
