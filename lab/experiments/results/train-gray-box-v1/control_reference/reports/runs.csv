@@ -1,0 +1,2 @@
+algorithm,solver,instance,n,seed,budget,backend,profile,Q_B,parameters,evaluations,elapsed_seconds,git_revision
+guided,gray-box,X-n979-k58,978,1500,97800,cpp,control,125902.0,"{""guided_probability"": 0.8, ""neighbor_count"": 20, ""perturbation_strength"": 4}",97800,8.687603166006738,1b79dea82ed170f64db30df424ea19070eb5a7a6

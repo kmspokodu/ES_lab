@@ -1,0 +1,33 @@
+{
+  "runs": 400,
+  "groups": 20,
+  "repeats_per_group": 20,
+  "train_instances": [
+    "X-n256-k16",
+    "X-n420-k130",
+    "X-n561-k42",
+    "X-n819-k171",
+    "X-n979-k58"
+  ],
+  "algorithms": [
+    "baseline",
+    "greedy-ea",
+    "greedy-mixed",
+    "guided"
+  ],
+  "source_commit": "731ac2ab2a35c9499c613dd25c735c1bfec2fe0d",
+  "source_matches_manifest": true,
+  "backend": "cpp",
+  "budget": "100*n",
+  "total_evaluations": 24240000,
+  "workers": 4,
+  "best_costs_recomputed_cpp": true,
+  "best_costs_recomputed_python": true,
+  "route_costs_and_capacities_verified": true,
+  "test_instances_used": false,
+  "prototype_reference_runs_matched": 200,
+  "prior_control_reproduced": true,
+  "sum_run_elapsed_seconds": 1285.710714488756,
+  "wall_seconds": 344.824496,
+  "validated_utc": "2026-12-19T17:32:36.974817+00:00"
+}
