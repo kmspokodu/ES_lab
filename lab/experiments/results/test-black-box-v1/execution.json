@@ -1,0 +1,1 @@
+{"completed_runs":400,"finished_utc":"2026-12-19T16:24:16.801179+00:00","note":"Per-run elapsed times include concurrent CPU load; use Q_B for quality comparison.","scheduling":"mixed-best first, descending customer count, at most workers active jobs","started_utc":"2026-12-19T16:19:30.762296+00:00","workers":4,"writer_pid":78325}

@@ -1,0 +1,9 @@
+test_black_box_only_report_and_improvement_sign (test_training_comparison.TrainingComparisonTests.test_black_box_only_report_and_improvement_sign) ... ok
+test_partial_summary_does_not_overwrite_report (test_training_comparison.TrainingComparisonTests.test_partial_summary_does_not_overwrite_report) ... ok
+test_test_report_describes_held_out_data (test_training_comparison.TrainingComparisonTests.test_test_report_describes_held_out_data) ... ok
+test_two_prototypes_and_fixed_reference_remain_available (test_training_comparison.TrainingComparisonTests.test_two_prototypes_and_fixed_reference_remain_available) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.482s
+
+OK

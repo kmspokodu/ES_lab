@@ -16,13 +16,13 @@ spec.loader.exec_module(comparison)
 
 
 class TrainingComparisonTests(unittest.TestCase):
-    def make_batch(self, root, costs, *, incomplete=False):
+    def make_batch(self, root, costs, *, incomplete=False, profile="train"):
         batch = Path(root)
         report = batch / "reports"
         report.mkdir()
         algorithms = list(costs)
         plan = {
-            "profile": "train", "split": "train",
+            "profile": profile, "split": profile,
             "runs": [{"instance": "toy", "algorithm": name} for name in algorithms],
             "config": {"algorithms": [
                 {"id": name, "parameters": {}, "seeds": [index]}
@@ -81,6 +81,13 @@ class TrainingComparisonTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "all planned runs"):
                 comparison.export_comparison(batch)
             self.assertEqual(target.read_text(encoding="utf-8"), "previous complete report")
+
+    def test_test_report_describes_held_out_data(self):
+        with tempfile.TemporaryDirectory() as root:
+            batch = self.make_batch(root, {"baseline": 100, "mixed-best": 80}, profile="test")
+            document = comparison.export_comparison(batch).read_text(encoding="utf-8")
+            self.assertIn("отложенная тестовая выборка", document)
+            self.assertNotIn("Тренировочная выборка используется", document)
 
 
 if __name__ == "__main__":
