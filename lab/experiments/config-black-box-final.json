@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "selection": "selection.json",
+  "backend": "cpp",
+  "algorithms": [
+    {
+      "id": "baseline",
+      "solver": "baseline",
+      "parameters": {},
+      "seeds": [
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1205,
+        1206,
+        1207,
+        1208,
+        1209,
+        1210,
+        1211,
+        1212,
+        1213,
+        1214,
+        1215,
+        1216,
+        1217,
+        1218,
+        1219
+      ]
+    },
+    {
+      "id": "mixed-best",
+      "solver": "black-box",
+      "parameters": {
+        "mutation_mode": "mixed",
+        "restart_strategy": "best",
+        "perturbation_strength": 4,
+        "stagnation_limit": null
+      },
+      "seeds": [
+        1300,
+        1301,
+        1302,
+        1303,
+        1304,
+        1305,
+        1306,
+        1307,
+        1308,
+        1309,
+        1310,
+        1311,
+        1312,
+        1313,
+        1314,
+        1315,
+        1316,
+        1317,
+        1318,
+        1319
+      ]
+    }
+  ],
+  "profiles": {
+    "smoke": {
+      "split": "train",
+      "instance_limit": 1,
+      "repeats": 2,
+      "budget_per_customer": 2
+    },
+    "train": {
+      "split": "train",
+      "repeats": 20,
+      "budget_per_customer": 100
+    },
+    "test": {
+      "split": "test",
+      "repeats": 20,
+      "budget_per_customer": 100
+    }
+  }
+}
