@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "baseline_id": "baseline",
+  "candidate_id": "mixed-best",
+  "instances": [
+    "X-n153-k22",
+    "X-n115-k10",
+    "X-n459-k26",
+    "X-n367-k17",
+    "X-n513-k21",
+    "X-n613-k62",
+    "X-n749-k98",
+    "X-n856-k95",
+    "X-n936-k151",
+    "X-n957-k87"
+  ],
+  "total_runs": 400,
+  "repeats": 20,
+  "alpha": 0.05,
+  "n_resamples": 99999,
+  "permutation_seed_base": 2026121900,
+  "required_confirmed_wins": 2,
+  "alternative": "greater",
+  "correction": "Holm",
+  "config_digest": "88358232ed5d16b46ad0f832137842549f2dbaf01b7391042d4f3c9c16ce0c24",
+  "selection_digest": "855ee14a7dd335933f45d5d093f2a5c8108bdd53452218aefadad2342f93218d",
+  "optimizer_files_sha256": {
+    "baseline.py": "edb59247d4216ccebb7fd53e9058b010f271fa3ccb097cb0b3080740977aea17",
+    "black_box.py": "34df0aaa70b272f8e47928396bc0d8a5db6ae528ec849edbc4c9c3527908ea6d"
+  },
+  "analysis_files_sha256": {
+    "analyze_black_box_final.py": "644f23321cb57f5a9324051b0f7a6546f7a2640bf5faa32f93377da1eb473cf3",
+    "run_parallel.py": "fd186929f2d78252ad0982a10bb13fe8e1234dba150c7be5297ac473f2c470c3"
+  },
+  "protocol_markdown_sha256": "8e92289d48f99232c2244cfb933b4ed9fb5154f818be0229cde9ede9d2e668b9"
+}

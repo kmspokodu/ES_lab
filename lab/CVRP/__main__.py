@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .baseline import GreedyInitializedEA, OnePlusOneEA
+from .black_box import MixedMutationEA
 from .adaptive_step import AdaptiveStepEA
 from .fixed_step import FixedStepEA
 from .cvrp_solver import CVRPSolver
@@ -28,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--solver",
         choices=("baseline", "greedy", "greedy-ea", "student", "non-elitist", "annealing",
-                 "fixed-step", "adaptive-step", "eda", "qd"),
+                 "fixed-step", "adaptive-step", "eda", "qd", "black-box"),
         default="baseline",
     )
     parser.add_argument("--seed", type=int, default=42)
@@ -57,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
             "adaptive-step": AdaptiveStepEA,
             "eda": EdgeHistogramEDA,
             "qd": RouteCountQD,
+            "black-box": MixedMutationEA,
         }[args.solver]
         optimizer = solver_class(
             instance, budget=args.budget, seed=args.seed, backend=args.backend

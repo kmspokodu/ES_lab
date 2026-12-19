@@ -27,8 +27,13 @@ def export_comparison(batch: Path) -> Path:
         raise ValueError("Comparison requires all planned runs; resume and summarize first")
     instances = list(dict.fromkeys(spec["instance"] for spec in plan["runs"]))
     algorithms = list(dict.fromkeys(spec["algorithm"] for spec in plan["runs"]))
-    if not {"baseline", "greedy-ea"} <= set(algorithms):
-        raise ValueError("Both baseline and greedy-ea groups are required")
+    if "baseline" not in algorithms:
+        raise ValueError("A baseline group is required")
+    if len(algorithms) < 2:
+        raise ValueError("At least one algorithm besides baseline is required")
+    references = [name for name in ("baseline", "greedy-ea") if name in algorithms]
+    reference_fields = {"baseline": "improvement_vs_baseline_pct",
+                        "greedy-ea": "improvement_vs_greedy_ea_pct"}
     means = {key: float(row["mean_Q_B"]) for key, row in groups.items()}
 
     def improvement(instance, algorithm, reference):
@@ -45,9 +50,9 @@ def export_comparison(batch: Path) -> Path:
     for instance in instances:
         for algorithm in algorithms:
             comparisons.append({"instance": instance, "algorithm": algorithm,
-                                "mean_Q_B": means[(instance, algorithm)],
-                                "improvement_vs_baseline_pct": improvement(instance, algorithm, "baseline"),
-                                "improvement_vs_greedy_ea_pct": improvement(instance, algorithm, "greedy-ea")})
+                                "mean_Q_B": means[(instance, algorithm)]})
+            for reference in references:
+                comparisons[-1][reference_fields[reference]] = improvement(instance, algorithm, reference)
             if "fixed-step" in algorithms:
                 comparisons[-1]["improvement_vs_fixed_step_pct"] = improvement(instance, algorithm, "fixed-step")
     with (report / "comparison.csv").open("w", encoding="utf-8", newline="") as stream:
@@ -63,15 +68,15 @@ def export_comparison(batch: Path) -> Path:
              *table, "", "## Относительное улучшение", "",
              "Положительное значение означает меньшую среднюю стоимость у алгоритма; отрицательное — большую.", "",
              "Формула: `(среднее прототипа − среднее алгоритма) / среднее прототипа × 100%`.", "",
-             "| Экземпляр | Алгоритм | К baseline, % | К greedy-ea, % |",
-             "| --- | --- | ---: | ---: |"]
+             "| Экземпляр | Алгоритм | " + " | ".join(f"К {name}, %" for name in references) + " |",
+             "| --- | --- | " + " | ".join("---:" for _ in references) + " |"]
     for row in comparisons:
         if row["algorithm"] in own:
-            lines.append(f'| {row["instance"]} | {row["algorithm"]} | '
-                         f'{row["improvement_vs_baseline_pct"]:+.2f} | {row["improvement_vs_greedy_ea_pct"]:+.2f} |')
+            values = " | ".join(f"{row[reference_fields[name]]:+.2f}" for name in references)
+            lines.append(f'| {row["instance"]} | {row["algorithm"]} | {values} |')
     lines += ["", "## Наблюдения", ""]
     for algorithm in own:
-        for reference in ("baseline", "greedy-ea"):
+        for reference in references:
             count = sum(means[(name, algorithm)] < means[(name, reference)] for name in instances)
             lines.append(f"- `{algorithm}` имеет меньшее среднее Q_B, чем `{reference}`, на **{count}/{len(instances)}** экземплярах.")
     if {"fixed-step", "adaptive-step"} <= set(algorithms):
@@ -85,10 +90,16 @@ def export_comparison(batch: Path) -> Path:
                          f'{improvement(name, "adaptive-step", "fixed-step"):+.2f} |')
         count = sum(means[(name, "adaptive-step")] < means[(name, "fixed-step")] for name in instances)
         lines += ["", f"Адаптивный вариант имеет меньшее среднее Q_B на **{count}/{len(instances)}** экземплярах."]
+    context = (
+        "Это отложенная тестовая выборка. Параметры выбраны до просмотра её результатов. "
+        "Статистический анализ оформляется отдельно от этой описательной сводки."
+        if plan["split"] == "test" else
+        "Тренировочная выборка используется для анализа и настройки. Итоговое сравнение требует "
+        "отдельного запуска на зафиксированной тестовой выборке после выбора параметров."
+    )
     lines += ["", "Это описательное сравнение текущих параметров. Статистические тесты здесь не выполняются; "
               "по этой таблице не заявляется статистически доказанное превосходство.", "",
-              "Тренировочная выборка используется для анализа и настройки. Итоговое сравнение требует "
-              "отдельного запуска на зафиксированной тестовой выборке после выбора параметров.", "",
+              context, "",
               "## Параметры и повторение анализа", ""]
     for algorithm in plan["config"]["algorithms"]:
         lines.append(f'- `{algorithm["id"]}`: параметры `{algorithm["parameters"]}`, seed `{algorithm["seeds"]}`.')
@@ -118,7 +129,7 @@ def export_comparison(batch: Path) -> Path:
     ax.set_title(f'{plan["profile"]}: positive = lower mean cost; {len(plan["runs"])} completed runs')
     ax.grid(axis="y", alpha=0.25)
     ax.set_axisbelow(True)
-    ax.legend()
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1))
     fig.tight_layout()
     fig.savefig(report / "comparison.png", dpi=150)
     plt.close(fig)

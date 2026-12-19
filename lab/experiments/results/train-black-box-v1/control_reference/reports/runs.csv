@@ -1,0 +1,2 @@
+algorithm,solver,instance,n,seed,budget,backend,profile,Q_B,parameters,evaluations,elapsed_seconds,git_revision
+mixed-best,black-box,X-n979-k58,978,1100,97800,cpp,control,175122.0,"{""mutation_mode"": ""mixed"", ""perturbation_strength"": 4, ""restart_strategy"": ""best""}",97800,8.381975583994063,2835c44852f37755a8aa5c64db1d687b0d68f213
