@@ -1,0 +1,1416 @@
+{
+  "validated_utc": "2026-12-20T02:02:21.890804+00:00",
+  "source_commit": "1ac7b1dcfc647d9cdadf9c766cbd603a05c0bbcf",
+  "protocol_committed_before_new_runs": true,
+  "new_runs": 1200,
+  "reused_runs": 800,
+  "total_runs": 2000,
+  "total_evaluations": 114160000,
+  "qd_archive_entries": 7689,
+  "cpp_and_python_costs_verified": true,
+  "route_costs_and_capacities_verified": true,
+  "qd_diagnostics_verified": true,
+  "mutation_diagnostics_verified": true,
+  "adaptive_runs": [
+    {
+      "instance": "X-n115-k10",
+      "seed": 2100,
+      "fraction_theta_min": 0.9210457057636635,
+      "fraction_zero_inversions": 0.8795508377927889,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2101,
+      "fraction_theta_min": 0.9122730064040705,
+      "fraction_zero_inversions": 0.8725326783051145,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2102,
+      "fraction_theta_min": 0.9342047548030529,
+      "fraction_zero_inversions": 0.8889376261075533,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2103,
+      "fraction_theta_min": 0.9166593560838671,
+      "fraction_zero_inversions": 0.8786735678568296,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2104,
+      "fraction_theta_min": 0.9298184051232564,
+      "fraction_zero_inversions": 0.8828844635494342,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2105,
+      "fraction_theta_min": 0.92543205544346,
+      "fraction_zero_inversions": 0.8832353715238179,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2106,
+      "fraction_theta_min": 0.907886656724274,
+      "fraction_zero_inversions": 0.8649004298622687,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2107,
+      "fraction_theta_min": 0.9122730064040705,
+      "fraction_zero_inversions": 0.878147205895254,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2108,
+      "fraction_theta_min": 0.9166593560838671,
+      "fraction_zero_inversions": 0.8738485832090535,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2109,
+      "fraction_theta_min": 0.9342047548030529,
+      "fraction_zero_inversions": 0.8889376261075533,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2110,
+      "fraction_theta_min": 0.9035003070444776,
+      "fraction_zero_inversions": 0.8729713132730942,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2111,
+      "fraction_theta_min": 0.907886656724274,
+      "fraction_zero_inversions": 0.8697254145100447,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2112,
+      "fraction_theta_min": 0.92543205544346,
+      "fraction_zero_inversions": 0.8808667426967278,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2113,
+      "fraction_theta_min": 0.9429774541626459,
+      "fraction_zero_inversions": 0.8922712518641986,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2114,
+      "fraction_theta_min": 0.92543205544346,
+      "fraction_zero_inversions": 0.879375383805597,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2115,
+      "fraction_theta_min": 0.92543205544346,
+      "fraction_zero_inversions": 0.883059917536626,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2116,
+      "fraction_theta_min": 0.9122730064040705,
+      "fraction_zero_inversions": 0.8716554083691552,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2117,
+      "fraction_theta_min": 0.9210457057636635,
+      "fraction_zero_inversions": 0.878147205895254,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2118,
+      "fraction_theta_min": 0.92543205544346,
+      "fraction_zero_inversions": 0.8796385647863848,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n115-k10",
+      "seed": 2119,
+      "fraction_theta_min": 0.9122730064040705,
+      "fraction_zero_inversions": 0.8753399421001842,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2100,
+      "fraction_theta_min": 0.9309165076649779,
+      "fraction_zero_inversions": 0.8774261464570038,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2101,
+      "fraction_theta_min": 0.9342061977761695,
+      "fraction_zero_inversions": 0.8830186196460293,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2102,
+      "fraction_theta_min": 0.9243371274425949,
+      "fraction_zero_inversions": 0.8754523323902889,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2103,
+      "fraction_theta_min": 0.937495887887361,
+      "fraction_zero_inversions": 0.8838739390749392,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2104,
+      "fraction_theta_min": 0.9506546483321271,
+      "fraction_zero_inversions": 0.8938088032107375,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2105,
+      "fraction_theta_min": 0.937495887887361,
+      "fraction_zero_inversions": 0.8813079807882097,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2106,
+      "fraction_theta_min": 0.9309165076649779,
+      "fraction_zero_inversions": 0.875386538588065,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2107,
+      "fraction_theta_min": 0.9539443384433186,
+      "fraction_zero_inversions": 0.8946641226396473,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2108,
+      "fraction_theta_min": 0.9506546483321271,
+      "fraction_zero_inversions": 0.8980854003552865,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2109,
+      "fraction_theta_min": 0.937495887887361,
+      "fraction_zero_inversions": 0.8843344956905059,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2110,
+      "fraction_theta_min": 0.9440752681097441,
+      "fraction_zero_inversions": 0.8908480821106651,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2111,
+      "fraction_theta_min": 0.9407855779985526,
+      "fraction_zero_inversions": 0.8856503717349825,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2112,
+      "fraction_theta_min": 0.9342061977761695,
+      "fraction_zero_inversions": 0.8795973419303902,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2113,
+      "fraction_theta_min": 0.937495887887361,
+      "fraction_zero_inversions": 0.8872294229883545,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2114,
+      "fraction_theta_min": 0.9407855779985526,
+      "fraction_zero_inversions": 0.8853871965260872,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2115,
+      "fraction_theta_min": 0.9342061977761695,
+      "fraction_zero_inversions": 0.8805184551615238,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2116,
+      "fraction_theta_min": 0.937495887887361,
+      "fraction_zero_inversions": 0.8867030725705638,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2117,
+      "fraction_theta_min": 0.9276268175537864,
+      "fraction_zero_inversions": 0.8770313836436607,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2118,
+      "fraction_theta_min": 0.9309165076649779,
+      "fraction_zero_inversions": 0.8814395683926574,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n153-k22",
+      "seed": 2119,
+      "fraction_theta_min": 0.9440752681097441,
+      "fraction_zero_inversions": 0.8874925981972498,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2100,
+      "fraction_theta_min": 0.9590152736413563,
+      "fraction_zero_inversions": 0.8844777179704364,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2101,
+      "fraction_theta_min": 0.9713106915489494,
+      "fraction_zero_inversions": 0.8969370747834641,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2102,
+      "fraction_theta_min": 0.9644799038225088,
+      "fraction_zero_inversions": 0.8866089237410858,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2103,
+      "fraction_theta_min": 0.9631137462772207,
+      "fraction_zero_inversions": 0.8879750812863739,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2104,
+      "fraction_theta_min": 0.9658460613677969,
+      "fraction_zero_inversions": 0.8907620426787617,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2105,
+      "fraction_theta_min": 0.9685783764583732,
+      "fraction_zero_inversions": 0.8904341648678926,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2106,
+      "fraction_theta_min": 0.95628295855078,
+      "fraction_zero_inversions": 0.8813628787671794,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2107,
+      "fraction_theta_min": 0.9576491160960682,
+      "fraction_zero_inversions": 0.8827563594633733,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2108,
+      "fraction_theta_min": 0.9603814311866444,
+      "fraction_zero_inversions": 0.8865542774392743,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2109,
+      "fraction_theta_min": 0.95628295855078,
+      "fraction_zero_inversions": 0.8783846553184513,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2110,
+      "fraction_theta_min": 0.9631137462772207,
+      "fraction_zero_inversions": 0.8901882565097406,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2111,
+      "fraction_theta_min": 0.9590152736413563,
+      "fraction_zero_inversions": 0.8854067051012323,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2112,
+      "fraction_theta_min": 0.9603814311866444,
+      "fraction_zero_inversions": 0.882100603841635,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2113,
+      "fraction_theta_min": 0.9617475887319326,
+      "fraction_zero_inversions": 0.8857619060630072,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2114,
+      "fraction_theta_min": 0.9631137462772207,
+      "fraction_zero_inversions": 0.8859531681193475,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2115,
+      "fraction_theta_min": 0.9644799038225088,
+      "fraction_zero_inversions": 0.8884395748517719,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2116,
+      "fraction_theta_min": 0.95628295855078,
+      "fraction_zero_inversions": 0.880488537938195,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2117,
+      "fraction_theta_min": 0.9617475887319326,
+      "fraction_zero_inversions": 0.8835760539905462,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2118,
+      "fraction_theta_min": 0.9740430066395257,
+      "fraction_zero_inversions": 0.897510860952485,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n367-k17",
+      "seed": 2119,
+      "fraction_theta_min": 0.9631137462772207,
+      "fraction_zero_inversions": 0.8897237629443427,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2100,
+      "fraction_theta_min": 0.9639730125111902,
+      "fraction_zero_inversions": 0.8854778488613289,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2101,
+      "fraction_theta_min": 0.959606104936789,
+      "fraction_zero_inversions": 0.8834254023013602,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2102,
+      "fraction_theta_min": 0.9661564662983908,
+      "fraction_zero_inversions": 0.8868315902093932,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2103,
+      "fraction_theta_min": 0.959606104936789,
+      "fraction_zero_inversions": 0.8792331710299351,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2104,
+      "fraction_theta_min": 0.9661564662983908,
+      "fraction_zero_inversions": 0.8866787484442892,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2105,
+      "fraction_theta_min": 0.959606104936789,
+      "fraction_zero_inversions": 0.8798663726282233,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2106,
+      "fraction_theta_min": 0.9628812856175899,
+      "fraction_zero_inversions": 0.8846263018843206,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2107,
+      "fraction_theta_min": 0.9661564662983908,
+      "fraction_zero_inversions": 0.8856743597021769,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2108,
+      "fraction_theta_min": 0.9672481931919911,
+      "fraction_zero_inversions": 0.8864822376034411,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2109,
+      "fraction_theta_min": 0.9606978318303893,
+      "fraction_zero_inversions": 0.8819843228018079,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2110,
+      "fraction_theta_min": 0.9650647394047905,
+      "fraction_zero_inversions": 0.8878796480272495,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2111,
+      "fraction_theta_min": 0.9694316469791917,
+      "fraction_zero_inversions": 0.889670080132754,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2112,
+      "fraction_theta_min": 0.9639730125111902,
+      "fraction_zero_inversions": 0.886023712308129,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2113,
+      "fraction_theta_min": 0.9639730125111902,
+      "fraction_zero_inversions": 0.8857180287779209,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2114,
+      "fraction_theta_min": 0.9639730125111902,
+      "fraction_zero_inversions": 0.885827201467281,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2115,
+      "fraction_theta_min": 0.9585143780431887,
+      "fraction_zero_inversions": 0.8824865171728641,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2116,
+      "fraction_theta_min": 0.9661564662983908,
+      "fraction_zero_inversions": 0.8881853315574576,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2117,
+      "fraction_theta_min": 0.9650647394047905,
+      "fraction_zero_inversions": 0.8835782440664643,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2118,
+      "fraction_theta_min": 0.9606978318303893,
+      "fraction_zero_inversions": 0.8829668770060481,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n459-k26",
+      "seed": 2119,
+      "fraction_theta_min": 0.9617895587239896,
+      "fraction_zero_inversions": 0.8843861219677286,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2100,
+      "fraction_theta_min": 0.9677728080626574,
+      "fraction_zero_inversions": 0.8881032832672513,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2101,
+      "fraction_theta_min": 0.9599601554717866,
+      "fraction_zero_inversions": 0.88167737651126,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2102,
+      "fraction_theta_min": 0.9658196449149398,
+      "fraction_zero_inversions": 0.8840407039199984,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2103,
+      "fraction_theta_min": 0.963866481767222,
+      "fraction_zero_inversions": 0.8842946151292017,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2104,
+      "fraction_theta_min": 0.9667962264887986,
+      "fraction_zero_inversions": 0.8868923221156664,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2105,
+      "fraction_theta_min": 0.963866481767222,
+      "fraction_zero_inversions": 0.8838453876052267,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2106,
+      "fraction_theta_min": 0.9648430633410808,
+      "fraction_zero_inversions": 0.8828102111369363,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2107,
+      "fraction_theta_min": 0.9697259712103752,
+      "fraction_zero_inversions": 0.88894314342077,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2108,
+      "fraction_theta_min": 0.9687493896365164,
+      "fraction_zero_inversions": 0.8882009414246372,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2109,
+      "fraction_theta_min": 0.9667962264887986,
+      "fraction_zero_inversions": 0.8854469813863552,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2110,
+      "fraction_theta_min": 0.9667962264887986,
+      "fraction_zero_inversions": 0.8898415984687201,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2111,
+      "fraction_theta_min": 0.963866481767222,
+      "fraction_zero_inversions": 0.8845680579698822,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2112,
+      "fraction_theta_min": 0.9648430633410808,
+      "fraction_zero_inversions": 0.8867946639582804,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2113,
+      "fraction_theta_min": 0.9658196449149398,
+      "fraction_zero_inversions": 0.8849782222309029,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2114,
+      "fraction_theta_min": 0.9677728080626574,
+      "fraction_zero_inversions": 0.8887478271059982,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2115,
+      "fraction_theta_min": 0.9628899001933632,
+      "fraction_zero_inversions": 0.8834742866071603,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2116,
+      "fraction_theta_min": 0.963866481767222,
+      "fraction_zero_inversions": 0.8849977538623801,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2117,
+      "fraction_theta_min": 0.9687493896365164,
+      "fraction_zero_inversions": 0.8862087150139651,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2118,
+      "fraction_theta_min": 0.963866481767222,
+      "fraction_zero_inversions": 0.8838258559737495,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n513-k21",
+      "seed": 2119,
+      "fraction_theta_min": 0.9667962264887986,
+      "fraction_zero_inversions": 0.8872048282193011,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2100,
+      "fraction_theta_min": 0.9730387751433847,
+      "fraction_zero_inversions": 0.8901452638115002,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2101,
+      "fraction_theta_min": 0.967319727446527,
+      "fraction_zero_inversions": 0.8854229644275233,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2102,
+      "fraction_theta_min": 0.9714047615157111,
+      "fraction_zero_inversions": 0.88699161751009,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2103,
+      "fraction_theta_min": 0.9714047615157111,
+      "fraction_zero_inversions": 0.8895570189055376,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2104,
+      "fraction_theta_min": 0.9697707478880374,
+      "fraction_zero_inversions": 0.8883641889573359,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2105,
+      "fraction_theta_min": 0.9705877547018742,
+      "fraction_zero_inversions": 0.88854393045638,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2106,
+      "fraction_theta_min": 0.9697707478880374,
+      "fraction_zero_inversions": 0.8873184202356248,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2107,
+      "fraction_theta_min": 0.9722217683295479,
+      "fraction_zero_inversions": 0.8897040801320283,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2108,
+      "fraction_theta_min": 0.9697707478880374,
+      "fraction_zero_inversions": 0.89009624340267,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2109,
+      "fraction_theta_min": 0.9714047615157111,
+      "fraction_zero_inversions": 0.8882007875945686,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2110,
+      "fraction_theta_min": 0.9705877547018742,
+      "fraction_zero_inversions": 0.889230216180003,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2111,
+      "fraction_theta_min": 0.9681367342603637,
+      "fraction_zero_inversions": 0.8855536855177372,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2112,
+      "fraction_theta_min": 0.9689537410742005,
+      "fraction_zero_inversions": 0.8878249644602036,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2113,
+      "fraction_theta_min": 0.9656857138188533,
+      "fraction_zero_inversions": 0.8836745698459125,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2114,
+      "fraction_theta_min": 0.9681367342603637,
+      "fraction_zero_inversions": 0.8847203385676237,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2115,
+      "fraction_theta_min": 0.9746727887710583,
+      "fraction_zero_inversions": 0.8921551005735388,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2116,
+      "fraction_theta_min": 0.9730387751433847,
+      "fraction_zero_inversions": 0.8905047468095884,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2117,
+      "fraction_theta_min": 0.9681367342603637,
+      "fraction_zero_inversions": 0.8854229644275233,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2118,
+      "fraction_theta_min": 0.9730387751433847,
+      "fraction_zero_inversions": 0.8911910325332113,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n613-k62",
+      "seed": 2119,
+      "fraction_theta_min": 0.9656857138188533,
+      "fraction_zero_inversions": 0.8836255494370823,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2100,
+      "fraction_theta_min": 0.9772724234281207,
+      "fraction_zero_inversions": 0.8925654086284576,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2101,
+      "fraction_theta_min": 0.9759355071591866,
+      "fraction_zero_inversions": 0.8920974879343306,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2102,
+      "fraction_theta_min": 0.9766039652936537,
+      "fraction_zero_inversions": 0.8896108236741133,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2103,
+      "fraction_theta_min": 0.9759355071591866,
+      "fraction_zero_inversions": 0.8914156606371743,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2104,
+      "fraction_theta_min": 0.9766039652936537,
+      "fraction_zero_inversions": 0.8918434738432331,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2105,
+      "fraction_theta_min": 0.9739301327557855,
+      "fraction_zero_inversions": 0.8897712536263854,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2106,
+      "fraction_theta_min": 0.9752670490247196,
+      "fraction_zero_inversions": 0.8892498562815011,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2107,
+      "fraction_theta_min": 0.9772724234281207,
+      "fraction_zero_inversions": 0.8922445487239135,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2108,
+      "fraction_theta_min": 0.9799462559659888,
+      "fraction_zero_inversions": 0.8972980922204842,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2109,
+      "fraction_theta_min": 0.9739301327557855,
+      "fraction_zero_inversions": 0.8884744448455193,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2110,
+      "fraction_theta_min": 0.9732616746213185,
+      "fraction_zero_inversions": 0.8904664500862312,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2111,
+      "fraction_theta_min": 0.9779408815625877,
+      "fraction_zero_inversions": 0.8921242262597093,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2112,
+      "fraction_theta_min": 0.9725932164868514,
+      "fraction_zero_inversions": 0.8892097487934331,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2113,
+      "fraction_theta_min": 0.9759355071591866,
+      "fraction_zero_inversions": 0.889797991951764,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2114,
+      "fraction_theta_min": 0.9772724234281207,
+      "fraction_zero_inversions": 0.8912953381729702,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2115,
+      "fraction_theta_min": 0.9772724234281207,
+      "fraction_zero_inversions": 0.893167020949478,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2116,
+      "fraction_theta_min": 0.9725932164868514,
+      "fraction_zero_inversions": 0.8895439778606666,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2117,
+      "fraction_theta_min": 0.9752670490247196,
+      "fraction_zero_inversions": 0.8893969170710838,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2118,
+      "fraction_theta_min": 0.9752670490247196,
+      "fraction_zero_inversions": 0.8905600342250565,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n749-k98",
+      "seed": 2119,
+      "fraction_theta_min": 0.9739301327557855,
+      "fraction_zero_inversions": 0.8910814315699408,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2100,
+      "fraction_theta_min": 0.9754383092199909,
+      "fraction_zero_inversions": 0.8890513339337303,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2101,
+      "fraction_theta_min": 0.977777517865706,
+      "fraction_zero_inversions": 0.8925133627293886,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2102,
+      "fraction_theta_min": 0.972514298412847,
+      "fraction_zero_inversions": 0.8867939975906151,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2103,
+      "fraction_theta_min": 0.9789471221885636,
+      "fraction_zero_inversions": 0.8929110281991602,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2104,
+      "fraction_theta_min": 0.972514298412847,
+      "fraction_zero_inversions": 0.8875893285301583,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2105,
+      "fraction_theta_min": 0.9742687048971334,
+      "fraction_zero_inversions": 0.8898466648732734,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2106,
+      "fraction_theta_min": 0.9760231113814196,
+      "fraction_zero_inversions": 0.8898817530029591,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2107,
+      "fraction_theta_min": 0.9754383092199909,
+      "fraction_zero_inversions": 0.8900571936513877,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2108,
+      "fraction_theta_min": 0.9719294962514181,
+      "fraction_zero_inversions": 0.8855659130516146,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2109,
+      "fraction_theta_min": 0.977777517865706,
+      "fraction_zero_inversions": 0.8911683177581025,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2110,
+      "fraction_theta_min": 0.972514298412847,
+      "fraction_zero_inversions": 0.8880805623457584,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2111,
+      "fraction_theta_min": 0.9766079135428485,
+      "fraction_zero_inversions": 0.890630299769588,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2112,
+      "fraction_theta_min": 0.9736839027357045,
+      "fraction_zero_inversions": 0.8896595281816162,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2113,
+      "fraction_theta_min": 0.9783623200271349,
+      "fraction_zero_inversions": 0.8903495947321022,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2114,
+      "fraction_theta_min": 0.977777517865706,
+      "fraction_zero_inversions": 0.891180013801331,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2115,
+      "fraction_theta_min": 0.9754383092199909,
+      "fraction_zero_inversions": 0.8896946163113019,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2116,
+      "fraction_theta_min": 0.9754383092199909,
+      "fraction_zero_inversions": 0.8902209382565878,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2117,
+      "fraction_theta_min": 0.9736839027357045,
+      "fraction_zero_inversions": 0.8876945929192154,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2118,
+      "fraction_theta_min": 0.9760231113814196,
+      "fraction_zero_inversions": 0.8907706522883309,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n856-k95",
+      "seed": 2119,
+      "fraction_theta_min": 0.9748535070585621,
+      "fraction_zero_inversions": 0.8897998807003591,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2100,
+      "fraction_theta_min": 0.9775398667365426,
+      "fraction_zero_inversions": 0.8896993550733163,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2101,
+      "fraction_theta_min": 0.9764703365811399,
+      "fraction_zero_inversions": 0.8930683750628349,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2102,
+      "fraction_theta_min": 0.9770051016588412,
+      "fraction_zero_inversions": 0.8897742221841944,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2103,
+      "fraction_theta_min": 0.9759355715034386,
+      "fraction_zero_inversions": 0.8888972074567643,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2104,
+      "fraction_theta_min": 0.9759355715034386,
+      "fraction_zero_inversions": 0.8894747537406817,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2105,
+      "fraction_theta_min": 0.9759355715034386,
+      "fraction_zero_inversions": 0.8889079027583183,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2106,
+      "fraction_theta_min": 0.9748660413480358,
+      "fraction_zero_inversions": 0.8895603161531139,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2107,
+      "fraction_theta_min": 0.9759355715034386,
+      "fraction_zero_inversions": 0.8891111134878448,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2108,
+      "fraction_theta_min": 0.9770051016588412,
+      "fraction_zero_inversions": 0.8897635268826405,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2109,
+      "fraction_theta_min": 0.9748660413480358,
+      "fraction_zero_inversions": 0.8908437523395972,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2110,
+      "fraction_theta_min": 0.9770051016588412,
+      "fraction_zero_inversions": 0.8915068610359469,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2111,
+      "fraction_theta_min": 0.9770051016588412,
+      "fraction_zero_inversions": 0.889581706756222,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2112,
+      "fraction_theta_min": 0.978074631814244,
+      "fraction_zero_inversions": 0.8929293361426326,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2113,
+      "fraction_theta_min": 0.9775398667365426,
+      "fraction_zero_inversions": 0.8890790275831827,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2114,
+      "fraction_theta_min": 0.979678927047348,
+      "fraction_zero_inversions": 0.8939774756949272,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2115,
+      "fraction_theta_min": 0.9791441619696467,
+      "fraction_zero_inversions": 0.8925443052866876,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2116,
+      "fraction_theta_min": 0.9748660413480358,
+      "fraction_zero_inversions": 0.8899132611043968,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2117,
+      "fraction_theta_min": 0.9743312762703344,
+      "fraction_zero_inversions": 0.8878062866982535,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2118,
+      "fraction_theta_min": 0.9727269810372303,
+      "fraction_zero_inversions": 0.8876886383811592,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n936-k151",
+      "seed": 2119,
+      "fraction_theta_min": 0.9764703365811399,
+      "fraction_zero_inversions": 0.8904908073883143,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2100,
+      "fraction_theta_min": 0.9769872069791525,
+      "fraction_zero_inversions": 0.8895595142208601,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2101,
+      "fraction_theta_min": 0.9769872069791525,
+      "fraction_zero_inversions": 0.891965397127585,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2102,
+      "fraction_theta_min": 0.9811713511647612,
+      "fraction_zero_inversions": 0.8930846556972353,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2103,
+      "fraction_theta_min": 0.9780332430255546,
+      "fraction_zero_inversions": 0.8905846295463342,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2104,
+      "fraction_theta_min": 0.9764641889559514,
+      "fraction_zero_inversions": 0.8897059592673564,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2105,
+      "fraction_theta_min": 0.9780332430255546,
+      "fraction_zero_inversions": 0.8904172637789098,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2106,
+      "fraction_theta_min": 0.9780332430255546,
+      "fraction_zero_inversions": 0.8916515863136644,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2107,
+      "fraction_theta_min": 0.9769872069791525,
+      "fraction_zero_inversions": 0.8902394376510214,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2108,
+      "fraction_theta_min": 0.9769872069791525,
+      "fraction_zero_inversions": 0.8901348340463813,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2109,
+      "fraction_theta_min": 0.9775102250023536,
+      "fraction_zero_inversions": 0.8917561899183046,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2110,
+      "fraction_theta_min": 0.9764641889559514,
+      "fraction_zero_inversions": 0.8917771106392326,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2111,
+      "fraction_theta_min": 0.9790792790719568,
+      "fraction_zero_inversions": 0.8917875709996966,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2112,
+      "fraction_theta_min": 0.9764641889559514,
+      "fraction_zero_inversions": 0.891034425046287,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2113,
+      "fraction_theta_min": 0.9806483331415601,
+      "fraction_zero_inversions": 0.8915365223485602,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2114,
+      "fraction_theta_min": 0.9790792790719568,
+      "fraction_zero_inversions": 0.8927603845228507,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2115,
+      "fraction_theta_min": 0.980125315118359,
+      "fraction_zero_inversions": 0.8928545277670269,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2116,
+      "fraction_theta_min": 0.9785562610487557,
+      "fraction_zero_inversions": 0.8919758574880491,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2117,
+      "fraction_theta_min": 0.9769872069791525,
+      "fraction_zero_inversions": 0.889998849360349,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2118,
+      "fraction_theta_min": 0.9780332430255546,
+      "fraction_zero_inversions": 0.8907833763951506,
+      "final_theta_used": 0.1
+    },
+    {
+      "instance": "X-n957-k87",
+      "seed": 2119,
+      "fraction_theta_min": 0.9816943691879623,
+      "fraction_zero_inversions": 0.8960135566271614,
+      "final_theta_used": 0.1
+    }
+  ]
+}

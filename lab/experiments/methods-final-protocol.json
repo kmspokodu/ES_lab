@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "config_digest": "23b98eef6ba314b9fcc52b6e77129061f25777619f3367a91e3e5531513a2a92",
+  "selection_digest": "855ee14a7dd335933f45d5d093f2a5c8108bdd53452218aefadad2342f93218d",
+  "instances": [
+    "X-n153-k22",
+    "X-n115-k10",
+    "X-n459-k26",
+    "X-n367-k17",
+    "X-n513-k21",
+    "X-n613-k62",
+    "X-n749-k98",
+    "X-n856-k95",
+    "X-n936-k151",
+    "X-n957-k87"
+  ],
+  "new_runs": 1200,
+  "repeats": 20,
+  "comparisons": [
+    {
+      "reference": "baseline",
+      "candidate": "non-elitist"
+    },
+    {
+      "reference": "greedy-ea",
+      "candidate": "non-elitist"
+    },
+    {
+      "reference": "baseline",
+      "candidate": "annealing"
+    },
+    {
+      "reference": "greedy-ea",
+      "candidate": "annealing"
+    },
+    {
+      "reference": "baseline",
+      "candidate": "fixed-step"
+    },
+    {
+      "reference": "greedy-ea",
+      "candidate": "fixed-step"
+    },
+    {
+      "reference": "baseline",
+      "candidate": "adaptive-step"
+    },
+    {
+      "reference": "greedy-ea",
+      "candidate": "adaptive-step"
+    },
+    {
+      "reference": "baseline",
+      "candidate": "eda"
+    },
+    {
+      "reference": "greedy-ea",
+      "candidate": "eda"
+    },
+    {
+      "reference": "baseline",
+      "candidate": "qd"
+    },
+    {
+      "reference": "greedy-ea",
+      "candidate": "qd"
+    },
+    {
+      "reference": "fixed-step",
+      "candidate": "adaptive-step"
+    },
+    {
+      "reference": "greedy-ea",
+      "candidate": "mixed-best"
+    },
+    {
+      "reference": "baseline",
+      "candidate": "guided"
+    }
+  ],
+  "hypotheses": 150,
+  "alpha": 0.05,
+  "alternative": "two-sided",
+  "n_resamples": 99999,
+  "permutation_seed_base": 2026122000,
+  "reference_batches": {
+    "test-black-box-v1": {
+      "fingerprint": "51b41ba42ca885270916cb633fd6f6cf3acfd6a2b19db10a8272fb379e6bfceb",
+      "records_sha256": "ba99126b18188894ef9fc558e315590a0301e52c36c46357d27f2eff2be1452e",
+      "runs": 400,
+      "source_commit": "3df15a2f2590033e666d63c1cb34c563871e1881"
+    },
+    "test-gray-box-v1": {
+      "fingerprint": "73025af84ff9425746fda6d826dd08078f4b05f61248d362cb0633ee4162c489",
+      "records_sha256": "1b600c6a3efdb5adbf69b60416611f4533b896094c156161e52dac8066b48a18",
+      "runs": 400,
+      "source_commit": "45ac5f645edda722d76c7ad4e09ae41f57133088"
+    }
+  },
+  "shared_reference_files": [
+    "baseline.py",
+    "greedy.py",
+    "optimization.py",
+    "problem.py",
+    "evaluation.py",
+    "metrics.py",
+    "cpp/cvrp.cpp",
+    "native_extension"
+  ],
+  "optimizer_files_sha256": {
+    "__init__.py": "8cdf29915abb791d422f24dbee9b8b1535ce7d8646f0fa7084d56b0f7d79b13b",
+    "__main__.py": "f2745a94f3c0d93056e5e550741ef1d3428086e7e653fff52a817365237746ae",
+    "adaptive_step.py": "348057d2849f4794014c422ecf61dc7b5bcde4665a08f6dd4ba983ccf358337d",
+    "baseline.py": "edb59247d4216ccebb7fd53e9058b010f271fa3ccb097cb0b3080740977aea17",
+    "black_box.py": "34df0aaa70b272f8e47928396bc0d8a5db6ae528ec849edbc4c9c3527908ea6d",
+    "cpp/cvrp.cpp": "a75343745dd22532d92ac01a70d34ee47a774c58e743dcc246557ec3caf10f7d",
+    "cvrp_solver.py": "2f3c4502a97e51786266da6ee7d4feab21c0fcb9ef6a4f8f8d6338f4e8cfa30f",
+    "eda.py": "3fa8c38c6dc98d499470970a0ddca7edfdfb275609fc9ad88eef4106e4297188",
+    "evaluation.py": "5d1650e0199ea1090bbc45c8a29219846eaf5750ca5a9026df52fdeed6bd21e5",
+    "experiments/__init__.py": "5f6bc3c7fa293626b398ed50d5cc772d358af341956875ad8378ec78fbd49fbc",
+    "experiments/__main__.py": "b086470a4fcfad7cc316ac1da2c92aa391bb65848aec3e49bbb53eaec23a20b0",
+    "experiments/protocol.py": "65ab8998e1e4f1592a76875c3a2b12889990c2af7accd06b555eebee57c5050e",
+    "experiments/reporting.py": "657f8bc1db689138bdcf4f71361d0ab54fe0aa979bb742ad64412f7147ecfcaf",
+    "experiments/runner.py": "508ac730d3aa47589e93562397997a541f8f61fc7b02cb8ec2257314d73acc99",
+    "fixed_step.py": "e9daa300f2ac24cf79c356c008b570795635b61eccb32c8ec315ff8c0ad1cfa1",
+    "gray_box.py": "bbe687ce9b6b29cb48218ce772a48e3156457fe2ac60fb761b815a8de60aac9b",
+    "greedy.py": "032790a7a44cdb01c88d13942a31d80026f62b38081e4b6151c5a05fb7728f19",
+    "metrics.py": "6d72d0f1dae11ce5eefe48fb241c282c6a79edf5f07410806f515dafadd0942a",
+    "non_elitist.py": "36090dc816c3b49ef13d7dcab94640b7e777fec83d185bfa1ea82909551af201",
+    "optimization.py": "0ef44011757c5ed2c82e4b86516a4758a6cef5901f45119cc2f6b47c05dfc7f4",
+    "problem.py": "7fabcfc0bb8bdd1eb0e6432e22bfdb724d69f0bb32fb35f8922709f898840376",
+    "quality_diversity.py": "03996dd7f5dd3834b2c23ec9af370db53b849a47cb5f244d5cf0043876b97ed2",
+    "simulated_annealing.py": "8d22bf764c033a54feb1e8ff9ea807b67665e0a2588c108f5883fe55cc3e5b96",
+    "native_extension": "8aae5841380f27d50f57bd6812596024fab71263637effb7eca076c38d777a82"
+  },
+  "analysis_files_sha256": {
+    "analyze_methods_final.py": "0142a9db750500d5ee92eae2b605ef710651bfebbc4865e8f95347305beca347",
+    "analyze_black_box_final.py": "644f23321cb57f5a9324051b0f7a6546f7a2640bf5faa32f93377da1eb473cf3",
+    "verify_methods_final.py": "8c710e17364ab2c497b1e2a4c001a280afb0e5a8b632ad43c9e0e29259d171c1",
+    "run_parallel.py": "fd186929f2d78252ad0982a10bb13fe8e1234dba150c7be5297ac473f2c470c3",
+    "plot_qd_archive.py": "44339061f26b990f1f761d17d6b5034814529037a5a65786342450f947216f31",
+    "plot_mutation_step.py": "68207435dfd55dba1de0d087012bee844a03fa27ddc64ecaf7ad5ca6e43ec3a5",
+    "METHODS_FINAL_PROTOCOL.md": "c64adc2911ae6d0a8915d824c3f22444d2e852bf25353d0db822956d8a3bf675"
+  }
+}

@@ -1,0 +1,14 @@
+START: 12 pending runs, 4 workers
+[1/12] non-elitist X-n101-k25 seed=1800 Q_B=47013 evaluations=200/200 seconds=0.00
+[2/12] non-elitist X-n101-k25 seed=1801 Q_B=47095 evaluations=200/200 seconds=0.00
+[3/12] annealing X-n101-k25 seed=1900 Q_B=46474 evaluations=200/200 seconds=0.00
+[4/12] annealing X-n101-k25 seed=1901 Q_B=47517 evaluations=200/200 seconds=0.00
+[5/12] fixed-step X-n101-k25 seed=2000 Q_B=48976 evaluations=200/200 seconds=0.00
+[6/12] fixed-step X-n101-k25 seed=2001 Q_B=50308 evaluations=200/200 seconds=0.00
+[7/12] adaptive-step X-n101-k25 seed=2101 Q_B=49667 evaluations=200/200 seconds=0.00
+[8/12] adaptive-step X-n101-k25 seed=2100 Q_B=47679 evaluations=200/200 seconds=0.00
+[9/12] eda X-n101-k25 seed=2200 Q_B=51453 evaluations=200/200 seconds=0.02
+[10/12] eda X-n101-k25 seed=2201 Q_B=51085 evaluations=200/200 seconds=0.02
+[11/12] qd X-n101-k25 seed=2300 Q_B=50478 evaluations=200/200 seconds=0.02
+[12/12] qd X-n101-k25 seed=2301 Q_B=52233 evaluations=200/200 seconds=0.02
+COMPLETE: 12 saved runs

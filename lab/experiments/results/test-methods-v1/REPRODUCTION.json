@@ -1,0 +1,11 @@
+{
+  "verified_utc": "2026-12-20T02:04:59.944534+00:00",
+  "reanalyzed_from_curated_records": true,
+  "exact_bytes_reproduced": {
+    "STATISTICS.json": "37708143e9bc3b0466aa5e1689ba14f41c64afd5f193afb67ae351d089100b76",
+    "STATISTICS.md": "5b5f684d0868a3554e347416de00b37b5a0bd91889f0bd1a7ea9f67dc8b7b648",
+    "statistics.csv": "c53208913ced2db6446c2d4925c11b3cdff72b1ab46c329b0b024f6b08407ca1",
+    "all-algorithms-summary.csv": "2ca31dbc7b0684327e9b573e859a863cee1d5a836e3e1d0e8afb953fbf426ecf"
+  },
+  "raw_runs_unchanged": true
+}
