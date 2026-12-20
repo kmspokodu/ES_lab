@@ -1,0 +1,130 @@
+test_acceptance_and_sequential_perturbation (test_black_box.MixedMutationTests.test_acceptance_and_sequential_perturbation) ... ok
+test_budget_repeated_solve_and_one_client_for_all_modes (test_black_box.MixedMutationTests.test_budget_repeated_solve_and_one_client_for_all_modes) ... ok
+test_mixed_dispatch_and_inversion_only (test_black_box.MixedMutationTests.test_mixed_dispatch_and_inversion_only) ... ok
+test_mutations_valid_reproducible_and_single_client_safe (test_black_box.MixedMutationTests.test_mutations_valid_reproducible_and_single_client_safe) ... ok
+test_native_matches_python_on_debug_instance (test_black_box.MixedMutationTests.test_native_matches_python_on_debug_instance) ... ok
+test_operator_examples_and_input_immutability (test_black_box.MixedMutationTests.test_operator_examples_and_input_immutability) ... ok
+test_rejected_offspring_preserve_parent_and_count_toward_stagnation (test_black_box.MixedMutationTests.test_rejected_offspring_preserve_parent_and_count_toward_stagnation) ... ok
+test_restart_strategy_dispatch (test_black_box.MixedMutationTests.test_restart_strategy_dispatch) ... ok
+test_restarts_use_global_best_and_accept_worse_current (test_black_box.MixedMutationTests.test_restarts_use_global_best_and_accept_worse_current) ... ok
+test_budget_boundaries_reset_and_valid_global_best (test_eda.EDATests.test_budget_boundaries_reset_and_valid_global_best) ... ok
+test_conditional_sampling_probabilities_on_uniform_grid (test_eda.EDATests.test_conditional_sampling_probabilities_on_uniform_grid) ... ok
+test_cpp_matches_python (test_eda.EDATests.test_cpp_matches_python) ... ok
+test_generation_valid_reproducible_and_model_unchanged (test_eda.EDATests.test_generation_valid_reproducible_and_model_unchanged) ... ok
+test_initial_population_independent_and_reproducible (test_eda.EDATests.test_initial_population_independent_and_reproducible) ... ok
+test_invalid_models_are_rejected (test_eda.EDATests.test_invalid_models_are_rejected) ... ok
+test_model_matches_hand_calculation (test_eda.EDATests.test_model_matches_hand_calculation) ... ok
+test_new_generation_replaces_population_and_best_survives (test_eda.EDATests.test_new_generation_replaces_population_and_best_survives) ... ok
+test_prepared_model_reconstructs_weights_and_stays_sparse (test_eda.EDATests.test_prepared_model_reconstructs_weights_and_stays_sparse) ... ok
+test_single_client_with_multiple_generations (test_eda.EDATests.test_single_client_with_multiple_generations) ... ok
+test_stable_elite_selection_and_unchanged_input (test_eda.EDATests.test_stable_elite_selection_and_unchanged_input) ... ok
+test_uniform_rows_zero_background_and_rounding_boundary (test_eda.EDATests.test_uniform_rows_zero_background_and_rounding_boundary) ... ok
+test_changed_configuration_and_source_are_rejected_without_overwrite (test_experiments.ExperimentTests.test_changed_configuration_and_source_are_rejected_without_overwrite) ... ok
+test_complete_run_resumes_without_evaluations_or_file_changes (test_experiments.ExperimentTests.test_complete_run_resumes_without_evaluations_or_file_changes) ... ok
+test_corrupted_completed_result_is_rejected (test_experiments.ExperimentTests.test_corrupted_completed_result_is_rejected) ... ok
+test_cpp_and_python_reproduce_the_same_search (test_experiments.ExperimentTests.test_cpp_and_python_reproduce_the_same_search) ... ok
+test_existing_lock_and_unrelated_files_are_not_overwritten (test_experiments.ExperimentTests.test_existing_lock_and_unrelated_files_are_not_overwritten) ... ok
+test_full_budget_on_training_instance_for_both_baselines (test_experiments.ExperimentTests.test_full_budget_on_training_instance_for_both_baselines) ... ok
+test_identical_seed_reproduces_history_and_permutation (test_experiments.ExperimentTests.test_identical_seed_reproduces_history_and_permutation) ... ok
+test_interrupt_preserves_completed_runs_and_resume_repeats_only_missing (test_experiments.ExperimentTests.test_interrupt_preserves_completed_runs_and_resume_repeats_only_missing) ... ok
+test_partial_report_uses_saved_data_and_marks_missing_runs (test_experiments.ExperimentTests.test_partial_report_uses_saved_data_and_marks_missing_runs) ... /Users/andreyfeduhin/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/yl/0swqblhn58d982w93b_6pg1w0000gn/T/matplotlib-a3kwkko0 because there was an issue with the default path (/Users/andreyfeduhin/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/andreyfeduhin/.cache/fontconfig
+	/Users/andreyfeduhin/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/andreyfeduhin/.cache/fontconfig
+	/Users/andreyfeduhin/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/andreyfeduhin/.cache/fontconfig
+	/Users/andreyfeduhin/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/andreyfeduhin/.cache/fontconfig
+	/Users/andreyfeduhin/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/andreyfeduhin/.cache/fontconfig
+	/Users/andreyfeduhin/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/andreyfeduhin/.cache/fontconfig
+	/Users/andreyfeduhin/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/andreyfeduhin/.cache/fontconfig
+	/Users/andreyfeduhin/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+ok
+test_selection_reproduces_disjoint_stratified_sets (test_experiments.ExperimentTests.test_selection_reproduces_disjoint_stratified_sets) ... ok
+test_test_set_cannot_leak_into_training_or_use_short_budget (test_experiments.ExperimentTests.test_test_set_cannot_leak_into_training_or_use_short_budget) ... ok
+test_equal_samples_and_half_weight_ties (test_final_statistics.FinalStatisticsTests.test_equal_samples_and_half_weight_ties) ... ok
+test_exact_probability_and_direction_for_separated_samples (test_final_statistics.FinalStatisticsTests.test_exact_probability_and_direction_for_separated_samples) ... ok
+test_holm_known_values_order_and_ties (test_final_statistics.FinalStatisticsTests.test_holm_known_values_order_and_ties) ... ok
+test_monte_carlo_is_seeded_and_has_positive_pvalue (test_final_statistics.FinalStatisticsTests.test_monte_carlo_is_seeded_and_has_positive_pvalue) ... ok
+test_budget_and_repeated_solve (test_gray_box.GuidedMutationTests.test_budget_and_repeated_solve) ... ok
+test_directed_move_examples_and_single_client (test_gray_box.GuidedMutationTests.test_directed_move_examples_and_single_client) ... ok
+test_greedy_start_matches_prototype (test_gray_box.GuidedMutationTests.test_greedy_start_matches_prototype) ... ok
+test_guided_moves_adjacency_copy_and_relative_order (test_gray_box.GuidedMutationTests.test_guided_moves_adjacency_copy_and_relative_order) ... ok
+test_guided_probability_boundaries_and_fallback (test_gray_box.GuidedMutationTests.test_guided_probability_boundaries_and_fallback) ... ok
+test_mutation_uses_client_ids_then_positions (test_gray_box.GuidedMutationTests.test_mutation_uses_client_ids_then_positions) ... ok
+test_native_matches_python (test_gray_box.GuidedMutationTests.test_native_matches_python) ... ok
+test_neighbors_rank_ties_and_cap (test_gray_box.GuidedMutationTests.test_neighbors_rank_ties_and_cap) ... ok
+test_perturb_uses_gray_mutations_and_rebuilds_neighbors (test_gray_box.GuidedMutationTests.test_perturb_uses_gray_mutations_and_rebuilds_neighbors) ... ok
+test_equal_samples_and_half_weight_ties (test_gray_final_statistics.GrayFinalStatisticsTests.test_equal_samples_and_half_weight_ties) ... ok
+test_exact_probability_and_direction_for_separated_samples (test_gray_final_statistics.GrayFinalStatisticsTests.test_exact_probability_and_direction_for_separated_samples) ... ok
+test_holm_known_values_order_and_ties (test_gray_final_statistics.GrayFinalStatisticsTests.test_holm_known_values_order_and_ties) ... ok
+test_monte_carlo_is_seeded_and_has_positive_pvalue (test_gray_final_statistics.GrayFinalStatisticsTests.test_monte_carlo_is_seeded_and_has_positive_pvalue) ... ok
+test_equal_samples_and_half_weight_ties (test_methods_final_statistics.MethodsFinalStatisticsTests.test_equal_samples_and_half_weight_ties) ... ok
+test_exact_two_sided_probability_is_symmetric (test_methods_final_statistics.MethodsFinalStatisticsTests.test_exact_two_sided_probability_is_symmetric) ... ok
+test_holm_controls_the_full_150_hypothesis_family (test_methods_final_statistics.MethodsFinalStatisticsTests.test_holm_controls_the_full_150_hypothesis_family) ... ok
+test_seeded_monte_carlo_and_invalid_inputs (test_methods_final_statistics.MethodsFinalStatisticsTests.test_seeded_monte_carlo_and_invalid_inputs) ... ok
+test_adaptive_updates_and_bounds (test_mutation_step.MutationStepTests.test_adaptive_updates_and_bounds) ... ok
+test_budget_diagnostics_and_repeated_solve (test_mutation_step.MutationStepTests.test_budget_diagnostics_and_repeated_solve) ... ok
+test_mutation_keeps_parent_and_acceptance_distinguishes_ties (test_mutation_step.MutationStepTests.test_mutation_keeps_parent_and_acceptance_distinguishes_ties) ... ok
+test_native_matches_python (test_mutation_step.MutationStepTests.test_native_matches_python) ... ok
+test_poisson_sample_mean_and_zero_frequency (test_mutation_step.MutationStepTests.test_poisson_sample_mean_and_zero_frequency) ... ok
+test_poisson_zero_and_positive_draws (test_mutation_step.MutationStepTests.test_poisson_zero_and_positive_draws) ... ok
+test_variants_match_before_first_adaptation (test_mutation_step.MutationStepTests.test_variants_match_before_first_adaptation) ... ok
+test_zero_mutations_count_and_partial_window_records_used_theta (test_mutation_step.MutationStepTests.test_zero_mutations_count_and_partial_window_records_used_theta) ... ok
+test_descriptor_follows_provided_tie_breaking (test_qd_support.QDSupportTests.test_descriptor_follows_provided_tie_breaking) ... ok
+test_invalid_permutation_does_not_query_routes_or_spend_budget (test_qd_support.QDSupportTests.test_invalid_permutation_does_not_query_routes_or_spend_budget) ... ok
+test_one_evaluation_before_route_recovery_and_scalar_api_preserved (test_qd_support.QDSupportTests.test_one_evaluation_before_route_recovery_and_scalar_api_preserved) ... ok
+test_reporting_accepts_aligned_archive_and_does_not_mutate (test_qd_support.QDSupportTests.test_reporting_accepts_aligned_archive_and_does_not_mutate) ... ok
+test_reporting_rejects_inconsistent_diagnostics (test_qd_support.QDSupportTests.test_reporting_rejects_inconsistent_diagnostics) ... ok
+test_archive_strict_improvement_new_worse_cell_and_no_alias (test_quality_diversity.QualityDiversityTests.test_archive_strict_improvement_new_worse_cell_and_no_alias) ... ok
+test_budget_boundaries_reset_and_diagnostics (test_quality_diversity.QualityDiversityTests.test_budget_boundaries_reset_and_diagnostics) ... ok
+test_cpp_matches_python (test_quality_diversity.QualityDiversityTests.test_cpp_matches_python) ... ok
+test_export_sorted_independent_json_snapshot (test_quality_diversity.QualityDiversityTests.test_export_sorted_independent_json_snapshot) ... ok
+test_initial_and_inversion_copy_validity (test_quality_diversity.QualityDiversityTests.test_initial_and_inversion_copy_validity) ... ok
+test_new_worse_cell_keeps_global_best (test_quality_diversity.QualityDiversityTests.test_new_worse_cell_keeps_global_best) ... ok
+test_parent_selection_uniform_and_insertion_order_independent (test_quality_diversity.QualityDiversityTests.test_parent_selection_uniform_and_insertion_order_independent) ... ok
+test_single_client_noop_still_spends_budget (test_quality_diversity.QualityDiversityTests.test_single_client_noop_still_spends_budget) ... ok
+test_annealing_accepts_improvements_and_uses_probability_for_worsening (test_student_algorithms.StudentAlgorithmTests.test_annealing_accepts_improvements_and_uses_probability_for_worsening) ... ok
+test_annealing_keeps_global_best_after_accepting_worse_current_solution (test_student_algorithms.StudentAlgorithmTests.test_annealing_keeps_global_best_after_accepting_worse_current_solution) ... ok
+test_annealing_preserves_current_state_when_candidate_rejected (test_student_algorithms.StudentAlgorithmTests.test_annealing_preserves_current_state_when_candidate_rejected) ... ok
+test_annealing_schedule_matches_candidate_evaluation_order (test_student_algorithms.StudentAlgorithmTests.test_annealing_schedule_matches_candidate_evaluation_order) ... ok
+test_budget_and_repeated_solve_for_both_algorithms (test_student_algorithms.StudentAlgorithmTests.test_budget_and_repeated_solve_for_both_algorithms) ... ok
+test_mutation_preserves_input_and_permutation (test_student_algorithms.StudentAlgorithmTests.test_mutation_preserves_input_and_permutation) ... ok
+test_native_and_python_backends_produce_identical_search (test_student_algorithms.StudentAlgorithmTests.test_native_and_python_backends_produce_identical_search) ... ok
+test_non_elitist_generation_sizes_for_various_lambda (test_student_algorithms.StudentAlgorithmTests.test_non_elitist_generation_sizes_for_various_lambda) ... ok
+test_non_elitist_generations_accept_worsening_and_use_partial_remainder (test_student_algorithms.StudentAlgorithmTests.test_non_elitist_generations_accept_worsening_and_use_partial_remainder) ... ok
+test_black_box_only_report_and_improvement_sign (test_training_comparison.TrainingComparisonTests.test_black_box_only_report_and_improvement_sign) ... ok
+test_partial_summary_does_not_overwrite_report (test_training_comparison.TrainingComparisonTests.test_partial_summary_does_not_overwrite_report) ... ok
+test_test_report_describes_held_out_data (test_training_comparison.TrainingComparisonTests.test_test_report_describes_held_out_data) ... ok
+test_two_prototypes_and_fixed_reference_remain_available (test_training_comparison.TrainingComparisonTests.test_two_prototypes_and_fixed_reference_remain_available) ... ok
+
+----------------------------------------------------------------------
+Ran 87 tests in 43.349s
+
+OK
